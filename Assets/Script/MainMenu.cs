@@ -5,76 +5,100 @@ public class MainMenu : MonoBehaviour
 {
     public GameObject settingsPanel;
     public GameObject creditPanel;
-    public GameObject penghalang;   // BARU: penghalang klik
+    public GameObject exitPanel;        // BARU
+    public GameObject penghalang;
 
     public float durasi = 0.3f;
 
     Vector2 posisiSettings;
     Vector2 posisiCredit;
+    Vector2 posisiExit;                 // BARU
 
     bool sedangGeser = false;
-    bool popupTerbuka = false;      // BARU: true kalau ada pop up yang sedang terbuka
+    bool popupTerbuka = false;
 
     void Start()
     {
         posisiSettings = settingsPanel.GetComponent<RectTransform>().anchoredPosition;
         posisiCredit = creditPanel.GetComponent<RectTransform>().anchoredPosition;
+        posisiExit = exitPanel.GetComponent<RectTransform>().anchoredPosition;   // BARU
 
         settingsPanel.SetActive(false);
         creditPanel.SetActive(false);
+        exitPanel.SetActive(false);     // BARU
         penghalang.SetActive(false);
     }
 
+    // ----- Settings (masuk dari kanan) -----
     public void BukaSettings()
     {
-        // Tolak kalau sedang geser ATAU sudah ada pop up terbuka
         if (sedangGeser || popupTerbuka) return;
         popupTerbuka = true;
         penghalang.SetActive(true);
-        StartCoroutine(Geser(settingsPanel, posisiSettings, true));
+        StartCoroutine(Geser(settingsPanel, posisiSettings, true, Vector2.right));
     }
 
     public void TutupSettings()
     {
         if (sedangGeser) return;
-        StartCoroutine(Geser(settingsPanel, posisiSettings, false));
+        StartCoroutine(Geser(settingsPanel, posisiSettings, false, Vector2.right));
     }
 
+    // ----- Credit (masuk dari kanan) -----
     public void BukaCredit()
     {
         if (sedangGeser || popupTerbuka) return;
         popupTerbuka = true;
         penghalang.SetActive(true);
-        StartCoroutine(Geser(creditPanel, posisiCredit, true));
+        StartCoroutine(Geser(creditPanel, posisiCredit, true, Vector2.right));
     }
 
     public void TutupCredit()
     {
         if (sedangGeser) return;
-        StartCoroutine(Geser(creditPanel, posisiCredit, false));
+        StartCoroutine(Geser(creditPanel, posisiCredit, false, Vector2.right));
     }
 
+    // ----- Exit (masuk dari bawah) -----  BARU
+    public void BukaExit()
+    {
+        if (sedangGeser || popupTerbuka) return;
+        popupTerbuka = true;
+        penghalang.SetActive(true);
+        StartCoroutine(Geser(exitPanel, posisiExit, true, Vector2.down));
+    }
+
+    public void TutupExit()
+    {
+        if (sedangGeser) return;
+        StartCoroutine(Geser(exitPanel, posisiExit, false, Vector2.down));
+    }
+
+    // Dipasang di tombol YA
     public void KeluarGame()
     {
-        // Exit tidak boleh jalan saat pop up terbuka
-        if (popupTerbuka) return;
         Debug.Log("Keluar dari game");
         Application.Quit();
     }
 
-    IEnumerator Geser(GameObject panel, Vector2 posisiAsli, bool masuk)
+    // arah = dari sisi mana panel datang
+    // Vector2.right = dari kanan, Vector2.down = dari bawah
+    IEnumerator Geser(GameObject panel, Vector2 posisiAsli, bool masuk, Vector2 arah)
     {
         sedangGeser = true;
 
         RectTransform rt = panel.GetComponent<RectTransform>();
-        float lebar = ((RectTransform)rt.parent).rect.width;
-        Vector2 posisiKanan = posisiAsli + new Vector2(lebar, 0);
+        RectTransform induk = (RectTransform)rt.parent;
+
+        // Jarak geser = lebar layar (kalau dari samping) atau tinggi layar (kalau dari bawah)
+        Vector2 jarak = new Vector2(arah.x * induk.rect.width, arah.y * induk.rect.height);
+        Vector2 posisiLuar = posisiAsli + jarak;
 
         Vector2 awal;
         Vector2 akhir;
         if (masuk)
         {
-            awal = posisiKanan;
+            awal = posisiLuar;
             akhir = posisiAsli;
             rt.anchoredPosition = awal;
             panel.SetActive(true);
@@ -82,7 +106,7 @@ public class MainMenu : MonoBehaviour
         else
         {
             awal = posisiAsli;
-            akhir = posisiKanan;
+            akhir = posisiLuar;
         }
 
         float waktu = 0f;
@@ -100,8 +124,8 @@ public class MainMenu : MonoBehaviour
         {
             panel.SetActive(false);
             rt.anchoredPosition = posisiAsli;
-            penghalang.SetActive(false);   // BARU: penghalang dimatikan
-            popupTerbuka = false;          // BARU: menu bisa dipakai lagi
+            penghalang.SetActive(false);
+            popupTerbuka = false;
         }
 
         sedangGeser = false;
