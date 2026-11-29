@@ -2,89 +2,66 @@ using System.Collections.Generic;
 
 namespace MangaStudio.Core
 {
-    // SEMUA angka keseimbangan game ada di file ini. Ubah di sini kalau mau balancing.
+    // Angka aturan game. Daftar karyawan dan tugas di sini hanya isi awal:
+    // setelah scene dibuat, ubah lewat Inspector objek GameManager.
     public static class GameData
     {
-        public const int DeckSize = 10;        // kartu yang dipilih sebelum stage 1
-        public const int DrawCount = 4;        // karyawan yang keluar tiap minggu
-        public const int HandSize = 5;         // kartu tugas yang tampil di bawah
-        public const int Days = 5;             // deadline
+        public const int DeckSize = 10;          // kartu yang dipilih pemain
+        public const int DrawCount = 4;          // karyawan yang keluar tiap hari
+        public const int HandSize = 5;           // kartu tugas yang tampil di bawah
+        public const int Days = 5;
         public const float HoursPerDay = 8f;
-        public const float SecondsPerDay = 20f; // lama 1 hari (detik nyata) pada kecepatan x1
+        public const float MismatchSpeed = 0.4f; // kecepatan kalau role tidak cocok
+        public const int CopiesPerTask = 4;      // jumlah kartu untuk tiap jenis tugas
 
-        public const float MismatchSpeed = 0.4f;     // kecepatan kalau speciality tidak cocok
-        public const float MismatchPayRate = 0.5f;   // bayaran kalau speciality tidak cocok
-        public const int DailyTargetBonus = 50;
-        public const int EarlyBonusPerHour = 10;
-        public const float StarMatchRatio = 0.7f;    // bintang ke-2
-        public const float StarSpareHours = 4f;      // bintang ke-3
+        // Batas minimal jumlah tugas selesai untuk tiap peringkat (di bawah MinB = C)
+        public const int MinB = 12;
+        public const int MinA = 16;
+        public const int MinS = 19;
+        public const int MinSS = 22;
 
-        public static float SkillSpeed(int skill)
+        public static readonly string[] Grades = { "C", "B", "A", "S", "SS" };
+        static readonly int[] GradeMinimum = { 0, MinB, MinA, MinS, MinSS };
+
+        public static int GradeIndex(int tasksDone)
         {
-            if (skill >= 3) return 1.5f;
-            if (skill == 2) return 1.25f;
-            return 1f;
+            int index = 0;
+            for (int i = 1; i < GradeMinimum.Length; i++)
+                if (tasksDone >= GradeMinimum[i]) index = i;
+            return index;
         }
+
+        public static string GradeFor(int tasksDone) { return Grades[GradeIndex(tasksDone)]; }
+        public static int MinimumFor(int gradeIndex) { return GradeMinimum[gradeIndex]; }
 
         public static List<Employee> CreateEmployeePool()
         {
-            return new List<Employee>
+            // Urutan: 4 per role (layar pilih kartu menampilkan 8 kartu per baris)
+            string[] names =
             {
-                new Employee(0,  "Sari",   Role.Penulis, 3),
-                new Employee(1,  "Bima",   Role.Penulis, 2),
-                new Employee(2,  "Nadia",  Role.Penulis, 1),
-                new Employee(3,  "Yoga",   Role.Penulis, 1),
-
-                new Employee(4,  "Rani",   Role.Sketser, 3),
-                new Employee(5,  "Dimas",  Role.Sketser, 2),
-                new Employee(6,  "Putri",  Role.Sketser, 1),
-                new Employee(7,  "Arif",   Role.Sketser, 1),
-
-                new Employee(8,  "Kenji",  Role.Inker, 3),
-                new Employee(9,  "Wulan",  Role.Inker, 2),
-                new Employee(10, "Fajar",  Role.Inker, 1),
-                new Employee(11, "Mega",   Role.Inker, 1),
-
-                new Employee(12, "Hana",   Role.Toner, 3),
-                new Employee(13, "Reza",   Role.Toner, 2),
-                new Employee(14, "Lestari",Role.Toner, 1),
-                new Employee(15, "Gilang", Role.Toner, 1),
+                "Sari", "Bima", "Nadia", "Yoga",
+                "Rani", "Dimas", "Putri", "Arif",
+                "Kenji", "Wulan", "Fajar", "Mega",
+                "Hana", "Reza", "Lestari", "Gilang"
             };
+            var pool = new List<Employee>();
+            for (int i = 0; i < names.Length; i++)
+                pool.Add(new Employee(i, names[i], (Role)(i / 4)));
+            return pool;
         }
 
-        public static List<Week> CreateWeeks()
+        public static List<TaskTemplate> CreateTaskTemplates()
         {
-            // Judul, speciality, jam kerja, bayaran
-            var naskah    = new TaskTemplate("Tulis Naskah",    Role.Penulis, 8f,  120);
-            var dialog    = new TaskTemplate("Poles Dialog",    Role.Penulis, 5f,  80);
-            var storyboard= new TaskTemplate("Buat Storyboard", Role.Sketser, 8f,  120);
-            var karakter  = new TaskTemplate("Sketsa Karakter", Role.Sketser, 6f,  90);
-            var tinta     = new TaskTemplate("Tinta Halaman",   Role.Inker,   9f,  130);
-            var garis     = new TaskTemplate("Rapikan Garis",   Role.Inker,   5f,  80);
-            var tone      = new TaskTemplate("Pasang Tone",     Role.Toner,   7f,  110);
-            var latar     = new TaskTemplate("Gambar Latar",    Role.Toner,   8f,  120);
-            var cover     = new TaskTemplate("Ilustrasi Cover", Role.Sketser, 12f, 220);
-            var klimaks   = new TaskTemplate("Naskah Klimaks",  Role.Penulis, 12f, 220);
-
-            return new List<Week>
+            return new List<TaskTemplate>
             {
-                new Week("Chapter Perdana", new[]
-                {
-                    naskah, dialog, storyboard, karakter, tinta, garis, tone, latar
-                }),
-                new Week("Mulai Dikenal", new[]
-                {
-                    naskah, dialog, storyboard, karakter, karakter, tinta, garis, tone, latar, cover
-                }),
-                new Week("Serialisasi", new[]
-                {
-                    naskah, naskah, dialog, storyboard, karakter, tinta, tinta, garis, tone, latar, latar, cover
-                }),
-                new Week("Edisi Spesial", new[]
-                {
-                    klimaks, naskah, dialog, storyboard, storyboard, karakter,
-                    tinta, tinta, garis, tone, tone, latar, cover
-                }),
+                new TaskTemplate("Tulis Naskah",    Role.Penulis, 7f),
+                new TaskTemplate("Poles Dialog",    Role.Penulis, 4f),
+                new TaskTemplate("Buat Storyboard", Role.Sketser, 7f),
+                new TaskTemplate("Sketsa Karakter", Role.Sketser, 5f),
+                new TaskTemplate("Tinta Halaman",   Role.Inker,   7f),
+                new TaskTemplate("Rapikan Garis",   Role.Inker,   4f),
+                new TaskTemplate("Pasang Tone",     Role.Toner,   5f),
+                new TaskTemplate("Gambar Latar",    Role.Toner,   6f),
             };
         }
     }
