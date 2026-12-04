@@ -1,18 +1,21 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;   // BARU: baris 2, wajib untuk pindah scene
 using System.Collections;
 
 public class MainMenu : MonoBehaviour
 {
     public GameObject settingsPanel;
     public GameObject creditPanel;
-    public GameObject exitPanel;        // BARU
+    public GameObject exitPanel;
     public GameObject penghalang;
+
+    public string namaSceneGame = "Game";   // BARU: isi sesuai nama scene game kamu
 
     public float durasi = 0.3f;
 
     Vector2 posisiSettings;
     Vector2 posisiCredit;
-    Vector2 posisiExit;                 // BARU
+    Vector2 posisiExit;
 
     bool sedangGeser = false;
     bool popupTerbuka = false;
@@ -21,12 +24,20 @@ public class MainMenu : MonoBehaviour
     {
         posisiSettings = settingsPanel.GetComponent<RectTransform>().anchoredPosition;
         posisiCredit = creditPanel.GetComponent<RectTransform>().anchoredPosition;
-        posisiExit = exitPanel.GetComponent<RectTransform>().anchoredPosition;   // BARU
+        posisiExit = exitPanel.GetComponent<RectTransform>().anchoredPosition;
 
         settingsPanel.SetActive(false);
         creditPanel.SetActive(false);
-        exitPanel.SetActive(false);     // BARU
+        exitPanel.SetActive(false);
         penghalang.SetActive(false);
+    }
+
+    // ----- Play -----
+    // BARU: seluruh fungsi ini
+    public void MulaiGame()
+    {
+        if (popupTerbuka) return;
+        Transisi.Pindah(namaSceneGame);
     }
 
     // ----- Settings (masuk dari kanan) -----
@@ -59,7 +70,7 @@ public class MainMenu : MonoBehaviour
         StartCoroutine(Geser(creditPanel, posisiCredit, false, Vector2.right));
     }
 
-    // ----- Exit (masuk dari bawah) -----  BARU
+    // ----- Exit (masuk dari bawah) -----
     public void BukaExit()
     {
         if (sedangGeser || popupTerbuka) return;
@@ -74,15 +85,12 @@ public class MainMenu : MonoBehaviour
         StartCoroutine(Geser(exitPanel, posisiExit, false, Vector2.down));
     }
 
-    // Dipasang di tombol YA
     public void KeluarGame()
     {
         Debug.Log("Keluar dari game");
         Application.Quit();
     }
 
-    // arah = dari sisi mana panel datang
-    // Vector2.right = dari kanan, Vector2.down = dari bawah
     IEnumerator Geser(GameObject panel, Vector2 posisiAsli, bool masuk, Vector2 arah)
     {
         sedangGeser = true;
@@ -90,7 +98,6 @@ public class MainMenu : MonoBehaviour
         RectTransform rt = panel.GetComponent<RectTransform>();
         RectTransform induk = (RectTransform)rt.parent;
 
-        // Jarak geser = lebar layar (kalau dari samping) atau tinggi layar (kalau dari bawah)
         Vector2 jarak = new Vector2(arah.x * induk.rect.width, arah.y * induk.rect.height);
         Vector2 posisiLuar = posisiAsli + jarak;
 

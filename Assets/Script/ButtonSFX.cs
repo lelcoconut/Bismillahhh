@@ -5,11 +5,25 @@ public class ButtonSFX : MonoBehaviour, IPointerEnterHandler, IPointerClickHandl
 {
     public void OnPointerEnter(PointerEventData eventData)
     {
-        AudioManager.instance.MainkanHover();
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.MainkanHover();
+        }
+        else if (SFXManager.instance != null)
+        {
+            SFXManager.instance.MainkanHover();
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        AudioManager.instance.MainkanKlik();
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.MainkanKlik();
+        }
+        else if (SFXManager.instance != null)
+        {
+            SFXManager.instance.MainkanKlik();
+        }
     }
 }

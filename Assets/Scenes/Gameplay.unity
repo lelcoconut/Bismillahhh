@@ -4213,7 +4213,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 506419195}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &506419192 stripped
 RectTransform:
@@ -4225,12 +4228,31 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 506419191}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 506419194}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!1 &506419194 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 506419191}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &506419195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506419194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.763
 --- !u!1 &509835799
 GameObject:
   m_ObjectHideFlags: 0
@@ -4321,6 +4343,7 @@ GameObject:
   - component: {fileID: 515630019}
   - component: {fileID: 515630021}
   - component: {fileID: 515630020}
+  - component: {fileID: 515630022}
   m_Layer: 0
   m_Name: Teks
   m_TagString: Untagged
@@ -4389,6 +4412,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 515630018}
   m_CullTransparentMesh: 1
+--- !u!114 &515630022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515630018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5a32c7e887e0f47be6a901054d88cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSFX
 --- !u!1 &529271850
 GameObject:
   m_ObjectHideFlags: 0
@@ -4401,6 +4436,7 @@ GameObject:
   - component: {fileID: 529271854}
   - component: {fileID: 529271853}
   - component: {fileID: 529271852}
+  - component: {fileID: 529271855}
   m_Layer: 0
   m_Name: Tab
   m_TagString: Untagged
@@ -4510,6 +4546,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 529271850}
   m_CullTransparentMesh: 1
+--- !u!114 &529271855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529271850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5a32c7e887e0f47be6a901054d88cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSFX
 --- !u!1 &563659740
 GameObject:
   m_ObjectHideFlags: 0
@@ -4971,6 +5019,7 @@ GameObject:
   - component: {fileID: 627056383}
   - component: {fileID: 627056385}
   - component: {fileID: 627056384}
+  - component: {fileID: 627056386}
   m_Layer: 0
   m_Name: IkonMain
   m_TagString: Untagged
@@ -5039,6 +5088,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 627056382}
   m_CullTransparentMesh: 1
+--- !u!114 &627056386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627056382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5a32c7e887e0f47be6a901054d88cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSFX
 --- !u!1001 &694913871
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5495,7 +5556,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 759049435}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &759049432 stripped
 RectTransform:
@@ -5507,12 +5571,31 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 759049431}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 759049434}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!1 &759049434 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 759049431}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &759049435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 759049434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.763
 --- !u!1001 &764360859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7359,6 +7442,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 930041207}
   m_CullTransparentMesh: 1
+--- !u!1 &933055434
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 933055436}
+  - component: {fileID: 933055435}
+  m_Layer: 0
+  m_Name: SFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &933055435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933055434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82e79353c72f26f4cbc2e76a070ee888, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXManager
+  suaraHover: {fileID: 8300000, guid: 79808101214c562498c6374419c18d0f, type: 3}
+  suaraKlik: {fileID: 8300000, guid: 10ccc84b356244f4590f8cb76e77c3f3, type: 3}
+  suaraBack: {fileID: 8300000, guid: 0220ed70f491d2c40bf336dc1e75b658, type: 3}
+--- !u!4 &933055436
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933055434}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1067.3893, y: 521.42615, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &936729943
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9700,6 +9830,7 @@ GameObject:
   - component: {fileID: 1270554395}
   - component: {fileID: 1270554397}
   - component: {fileID: 1270554396}
+  - component: {fileID: 1270554398}
   m_Layer: 0
   m_Name: Teks
   m_TagString: Untagged
@@ -9768,6 +9899,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1270554394}
   m_CullTransparentMesh: 1
+--- !u!114 &1270554398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270554394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5a32c7e887e0f47be6a901054d88cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSFX
 --- !u!1 &1272430614
 GameObject:
   m_ObjectHideFlags: 0
@@ -10116,7 +10259,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1333188006}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &1333188003 stripped
 RectTransform:
@@ -10128,12 +10274,31 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 1333188002}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1333188005}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!1 &1333188005 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 1333188002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1333188006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333188005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.763
 --- !u!1 &1352324378
 GameObject:
   m_ObjectHideFlags: 0
@@ -12075,7 +12240,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1603392300}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &1603392297 stripped
 RectTransform:
@@ -12087,12 +12255,31 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 1603392296}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1603392299}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!1 &1603392299 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 1603392296}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1603392300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603392299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.763
 --- !u!1 &1607726006
 GameObject:
   m_ObjectHideFlags: 0
@@ -12976,7 +13163,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1674679120}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &1674679117 stripped
 RectTransform:
@@ -12988,12 +13178,31 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 1674679116}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1674679119}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!1 &1674679119 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 1674679116}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1674679120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674679119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.763
 --- !u!1 &1679131536
 GameObject:
   m_ObjectHideFlags: 0
@@ -16686,6 +16895,7 @@ GameObject:
   - component: {fileID: 2113935050}
   - component: {fileID: 2113935049}
   - component: {fileID: 2113935048}
+  - component: {fileID: 2113935051}
   m_Layer: 0
   m_Name: TombolMulaiShift
   m_TagString: Untagged
@@ -16795,6 +17005,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2113935046}
   m_CullTransparentMesh: 1
+--- !u!114 &2113935051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113935046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5a32c7e887e0f47be6a901054d88cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSFX
 --- !u!1 &2117648137
 GameObject:
   m_ObjectHideFlags: 0
@@ -17003,3 +17225,4 @@ SceneRoots:
   - {fileID: 180046001}
   - {fileID: 2076606032}
   - {fileID: 1674328606}
+  - {fileID: 933055436}
