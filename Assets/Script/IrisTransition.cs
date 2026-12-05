@@ -54,6 +54,22 @@ public class IrisTransition : MonoBehaviour
         irisImage.raycastTarget = false;
     }
 
+    // Dipanggil dari scene mana pun. Memakai transisi iris kalau tersedia,
+    // kalau tidak (misalnya saat mengetes scene gameplay langsung) pindah scene biasa.
+    public static void Go(string sceneName, RectTransform focus = null)
+    {
+        if (Instance != null)
+        {
+            if (focus != null) Instance.LoadScene(sceneName, focus);
+            else Instance.LoadScene(sceneName);
+        }
+        else
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(sceneName);
+        }
+    }
+
     // Transisi dari tengah layar
     public void LoadScene(string sceneName)
     {
@@ -87,6 +103,7 @@ public class IrisTransition : MonoBehaviour
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
         while (!op.isDone) yield return null;
         yield return null;
+        Time.timeScale = 1f;   // jaga-jaga kalau game sedang di-pause atau dipercepat
 
         // 3. Buka lagi
         if (!reversed) mat.SetVector(CenterId, new Vector4(0.5f, 0.5f, 0, 0));

@@ -931,7 +931,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -524, y: -189}
+  m_AnchoredPosition: {x: -524, y: -219}
   m_SizeDelta: {x: 370, y: 60.3393}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &257624772
@@ -2019,7 +2019,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -11, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &646743715
@@ -2304,7 +2304,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -524, y: -90}
+  m_AnchoredPosition: {x: -524, y: -120}
   m_SizeDelta: {x: 370, y: 60.3393}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &654291143
@@ -2539,6 +2539,7 @@ GameObject:
   - component: {fileID: 747353290}
   - component: {fileID: 747353292}
   - component: {fileID: 747353291}
+  - component: {fileID: 747353293}
   m_Layer: 5
   m_Name: ButtonPlay
   m_TagString: Untagged
@@ -2563,7 +2564,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -523, y: 97}
+  m_AnchoredPosition: {x: -523, y: 67}
   m_SizeDelta: {x: 370, y: 60.3393}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &747353287
@@ -2609,19 +2610,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 747353288}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 654253022}
-        m_TargetAssemblyTypeName: IrisTransition, Assembly-CSharp
-        m_MethodName: LoadScene
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Gameplay
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &747353288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2708,6 +2697,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &747353293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747353285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1159661fe114d3343828adc7ee52e2b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneButton
+  sceneName: Gameplay
+  closeFromThisButton: 1
+  autoHookButton: 1
 --- !u!1 &903828726
 GameObject:
   m_ObjectHideFlags: 0
@@ -2801,10 +2805,10 @@ MonoBehaviour:
   paper: {fileID: 25783920}
   yesButton: {fileID: 289285053}
   noButton: {fileID: 80256174}
-  openDuration: 1
+  openDuration: 0.5
   dropDistance: 700
   closeDuration: 0.5
-  swayAngle: 1
+  swayAngle: 0.6
   swaySpeed: 1.3
   bobAmplitude: 4
   closeWithEsc: 1
@@ -2938,7 +2942,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -521, y: 6}
+  m_AnchoredPosition: {x: -521, y: -24}
   m_SizeDelta: {x: 370, y: 60.3393}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1039510384
@@ -3603,7 +3607,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af136dc32f7fb04419f269ae873de765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LogoAnimator
-  startDelay: 5
+  startDelay: 2
   introDuration: 1.8
   startScale: 1
   dropDistance: 60
@@ -4049,7 +4053,7 @@ MonoBehaviour:
   hoverScale: 1.08
   hoverSpeed: 8
   pressScale: 0.94
-  hoverBoil: 1
+  hoverBoil: 0
   boilFps: 8
   boilOffset: 1
 --- !u!225 &1277099161
@@ -4098,7 +4102,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -11, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1351534325
