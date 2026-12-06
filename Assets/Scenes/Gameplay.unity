@@ -154,7 +154,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 6525b5227133a5b4bb579de5d15fff22, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -658,7 +658,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 45e0787f1dc8c7b4da53c5fec5953f88, type: 3}
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1332,7 +1332,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 86af71a25a058604f890e33f62c3e5df, type: 3}
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2618,7 +2618,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: ea34d5ff2815c884e8b6033f81d7a879, type: 3}
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3411,7 +3411,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: a89ad1053011ae44fb3101584c7946c1, type: 3}
+      objectReference: {fileID: 5253710213515972049, guid: 2026320505b28274589e899b2dc4f494, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4073,6 +4073,10 @@ PrefabInstance:
       propertyPath: m_Text
       value: Sari
       objectReference: {fileID: 0}
+    - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4635,7 +4639,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: f22a26e9ed46b3c43a22a762c43e2048, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -5829,7 +5833,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: a284e70b2cd7ef244987e0cb4d904c1a, type: 3}
+      objectReference: {fileID: 5253710213515972049, guid: 2026320505b28274589e899b2dc4f494, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6475,7 +6479,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: c8602ee5c3f87e043931e79971fb8b20, type: 3}
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -7936,6 +7940,10 @@ PrefabInstance:
       propertyPath: m_Text
       value: Sari
       objectReference: {fileID: 0}
+    - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8167,7 +8175,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 2e5ce0d2fa5a615429c5d8ef9af39762, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8830,7 +8838,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: bdce23ea32e71bc41975fb4c760a70e5, type: 3}
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -9209,6 +9217,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.9490196
       objectReference: {fileID: 0}
+    - target: {fileID: 1711457424144968515, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5253710213515972049, guid: 2026320505b28274589e899b2dc4f494, type: 3}
     - target: {fileID: 1745601295528492200, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Text
       value: Desain Karakter
@@ -9332,7 +9344,7 @@ PrefabInstance:
     - target: {fileID: 8019815688352104394, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 1b5aede6908986a4e97da9cb647c2a28, type: 3}
+      objectReference: {fileID: 5253710213515972049, guid: 2026320505b28274589e899b2dc4f494, type: 3}
     - target: {fileID: 8133368727770972550, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Name
       value: Meja_2
@@ -10019,7 +10031,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 1b5aede6908986a4e97da9cb647c2a28, type: 3}
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -10838,7 +10850,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b6f7d82fd52133e41984c4e41e3b0d6c, type: 3}
+      objectReference: {fileID: 5253710213515972049, guid: 2026320505b28274589e899b2dc4f494, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -12298,7 +12310,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b0b5510bfcba99a4999a64f1313e5c09, type: 3}
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -12998,7 +13010,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 356a839ce19e2574dbd2bd7c823c1f47, type: 3}
+      objectReference: {fileID: 5253710213515972049, guid: 2026320505b28274589e899b2dc4f494, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -13806,7 +13818,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 71bb0272c54723c4bb37ab8a66a2866a, type: 3}
+      objectReference: {fileID: 5253710213515972049, guid: 2026320505b28274589e899b2dc4f494, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -14826,7 +14838,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e4d130ff12780c44f90c79510f4deb4a, type: 3}
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -15042,6 +15054,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1513430191}
     m_Modifications:
+    - target: {fileID: 1711457424144968515, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
+    - target: {fileID: 1711457424144968515, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.61960787
+      objectReference: {fileID: 0}
+    - target: {fileID: 1711457424144968515, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.61960787
+      objectReference: {fileID: 0}
+    - target: {fileID: 1711457424144968515, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.61960787
+      objectReference: {fileID: 0}
     - target: {fileID: 1745601295528492200, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Text
       value: Tulis Naskah
@@ -15150,6 +15178,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.23921569
       objectReference: {fileID: 0}
+    - target: {fileID: 8019815688352104394, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
     - target: {fileID: 8133368727770972550, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Name
       value: Meja_1
@@ -15466,7 +15498,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e4d130ff12780c44f90c79510f4deb4a, type: 3}
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -16379,7 +16411,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 1b5aede6908986a4e97da9cb647c2a28, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -17344,7 +17376,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 38d69196d0246fd4db6b3ff6b1985519, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -17557,6 +17589,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1513430191}
     m_Modifications:
+    - target: {fileID: 1711457424144968515, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 2134541839691682954, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -17660,7 +17696,7 @@ PrefabInstance:
     - target: {fileID: 8019815688352104394, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e4d130ff12780c44f90c79510f4deb4a, type: 3}
+      objectReference: {fileID: -756013421385141736, guid: 8b0aad114c491004696e00030d14f0f1, type: 3}
     - target: {fileID: 8133368727770972550, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Name
       value: Meja_4
@@ -18015,7 +18051,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: aeca2e92872dcf94e9dee3e136fc2cc3, type: 3}
+      objectReference: {fileID: 1602740321404942409, guid: f774a5a5b04596f4a92acf1bfc310f20, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -18224,7 +18260,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 40773222fff7499448919f584061c29d, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -18720,6 +18756,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1513430191}
     m_Modifications:
+    - target: {fileID: 1711457424144968515, guid: 00915b2d322036b4594597586cae69d3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 2134541839691682954, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -18823,7 +18863,7 @@ PrefabInstance:
     - target: {fileID: 8019815688352104394, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b6f7d82fd52133e41984c4e41e3b0d6c, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 8133368727770972550, guid: 00915b2d322036b4594597586cae69d3, type: 3}
       propertyPath: m_Name
       value: Meja_3
@@ -19929,7 +19969,7 @@ PrefabInstance:
     - target: {fileID: 4954230835138710962, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b6f7d82fd52133e41984c4e41e3b0d6c, type: 3}
+      objectReference: {fileID: -6837870395181950490, guid: 6bf9fadd10f555a4d90497230ff9368e, type: 3}
     - target: {fileID: 6159638551508695410, guid: fa0adc61592d8a3418ba7da654666c33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
