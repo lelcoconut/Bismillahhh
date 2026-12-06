@@ -24,10 +24,9 @@ namespace MangaStudio.UI
         {
             switch (role)
             {
-                case Role.Penulis: return Hex(0x3D7BD9);
-                case Role.Sketser: return Hex(0xD97B29);
-                case Role.Inker:   return Hex(0x8757C9);
-                default:           return Hex(0x2E9E73);
+                case Role.Story:  return Hex(0x3D7BD9); // biru
+                case Role.Visual: return Hex(0x8757C9); // ungu
+                default:          return Hex(0x2E9E73); // hijau (Editorial)
             }
         }
 

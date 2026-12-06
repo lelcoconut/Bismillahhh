@@ -63,7 +63,7 @@ namespace MangaStudio.UI
 
             string s = "";
             foreach (Role r in Enum.GetValues(typeof(Role)))
-                s += r + ": " + deck.FindAll(e => e.Role == r).Count + "      ";
+                s += RoleInfo.Name(r) + ": " + deck.FindAll(e => e.Role == r).Count + "      ";
             ringkasan.text = s;
 
             tombolMulai.interactable = game.Selection.IsReady;

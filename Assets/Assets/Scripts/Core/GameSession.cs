@@ -103,7 +103,7 @@ namespace MangaStudio.Core
 
         public static float WorkSpeed(Employee e, TaskTemplate t)
         {
-            return e.Role == t.Role ? 1f : GameData.MismatchSpeed;
+            return e.Matches(t) ? 1f : GameData.MismatchSpeed;
         }
 
         bool CanManage { get { return Phase == DayPhase.Planning || Phase == DayPhase.Working; } }

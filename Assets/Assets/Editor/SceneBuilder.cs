@@ -107,10 +107,10 @@ namespace MangaStudio.EditorTools
         {
             manager.karyawan = new List<DataKaryawan>();
             foreach (var e in pool)
-                manager.karyawan.Add(new DataKaryawan { nama = e.Name, role = e.Role, foto = foto[e.Id] });
+                manager.karyawan.Add(new DataKaryawan { nama = e.Name, speciality = e.Speciality, foto = foto[e.Id] });
             manager.tugas = new List<DataTugas>();
             foreach (var t in GameData.CreateTaskTemplates())
-                manager.tugas.Add(new DataTugas { judul = t.Title, role = t.Role, jamKerja = t.Hours });
+                manager.tugas.Add(new DataTugas { judul = t.Title, speciality = t.Speciality, jamKerja = t.Hours });
         }
 
         static void AddToBuild()
@@ -288,18 +288,20 @@ namespace MangaStudio.EditorTools
             view.tombol.transition = Selectable.Transition.None;
 
             var card = Place(Box(frame.transform, "Kartu", Theme.Paper), 0, 0, 200, 300);
-            var photoBack = Place(Box(card.transform, "LatarFoto", Theme.Light), 0, 45, 170, 180);
-            view.foto = Place(Picture(photoBack.transform, "Foto", foto[0]), 0, 0, 160, 160);
-            view.nama = Place(Label(card.transform, "Nama", "Nama", 28, Theme.Ink, true), 0, -70, 180, 36);
-            view.latarRole = Place(Box(card.transform, "LatarRole", Theme.RoleColor(Role.Penulis)), 0, -115, 170, 40);
-            view.role = Label(view.latarRole.transform, "Role", "Penulis", 22, Color.white, true);
+            var photoBack = Place(Box(card.transform, "LatarFoto", Theme.Light), 0, 50, 170, 170);
+            view.foto = Place(Picture(photoBack.transform, "Foto", foto[0]), 0, 0, 150, 150);
+            view.nama = Place(Label(card.transform, "Nama", "Nama", 28, Theme.Ink, true), 0, -55, 180, 36);
+            // Pita berwarna Role, isinya nama Speciality. Di bawahnya nama Role (divisi).
+            view.latarRole = Place(Box(card.transform, "LatarRole", Theme.RoleColor(Role.Story)), 0, -96, 190, 34);
+            view.role = Label(view.latarRole.transform, "Speciality", "Story Writer", 18, Color.white, true);
             Stretch(view.role.rectTransform);
+            view.divisi = Place(Label(card.transform, "Divisi", "Story Division", 17, Theme.RoleColor(Role.Story), true), 0, -130, 190, 26);
             return frame.gameObject;
         }
 
         static GameObject BuildTaskCard()
         {
-            var frame = Place(Box(null, "KartuTugas", Theme.RoleColor(Role.Penulis)), 0, 0, 250, 330);
+            var frame = Place(Box(null, "KartuTugas", Theme.RoleColor(Role.Story)), 0, 0, 250, 330);
             frame.raycastTarget = true;
             var view = frame.gameObject.AddComponent<KartuTugasView>();
             view.grup = frame.gameObject.AddComponent<CanvasGroup>();
@@ -311,16 +313,16 @@ namespace MangaStudio.EditorTools
             view.judul = Label(banner.transform, "Judul", "Tulis Naskah", 22, Theme.TextLight, true);
             Stretch(view.judul.rectTransform);
 
-            view.seni = Place(Box(body, "Seni", Theme.RoleColor(Role.Penulis)), 0, 56, 206, 114);
-            view.hurufSeni = Label(view.seni.transform, "Huruf", "P", 84, new Color(1f, 1f, 1f, 0.6f), true);
+            view.seni = Place(Box(body, "Seni", Theme.RoleColor(Role.Story)), 0, 56, 206, 114);
+            view.hurufSeni = Label(view.seni.transform, "Huruf", "SW", 84, new Color(1f, 1f, 1f, 0.6f), true);
             Stretch(view.hurufSeni.rectTransform);
 
-            view.pitaRole = Place(Box(body, "PitaRole", Theme.RoleColor(Role.Penulis)), 0, -20, 150, 28);
-            view.role = Label(view.pitaRole.transform, "Role", "PENULIS", 18, Color.white, true);
+            view.pitaRole = Place(Box(body, "PitaRole", Theme.RoleColor(Role.Story)), 0, -20, 196, 28);
+            view.role = Label(view.pitaRole.transform, "Speciality", "Story Writer", 18, Color.white, true);
             Stretch(view.role.rectTransform);
 
             var desc = Place(Box(body, "Deskripsi", Theme.Light), 0, -84, 206, 88);
-            view.info = Label(desc.transform, "Info", "Penulis: 7 jam\nRole lain: lambat", 22, Theme.Ink);
+            view.info = Label(desc.transform, "Info", "Story Division\n7 jam kerja\nSpeciality lain: lambat", 20, Theme.Ink);
             Stretch(view.info.rectTransform);
             view.tersimpan = Place(Label(body, "Tersimpan", "", 20, Theme.Warn, true), 0, -142, 206, 26);
 
@@ -342,8 +344,8 @@ namespace MangaStudio.EditorTools
             view.wajah = Place(Picture(root.transform, "Wajah", foto[0]), 0, 95, 190, 190);
             Place(Picture(root.transform, "GambarMeja", spriteMeja), 0, -35, 270, 180);
 
-            view.papanNama = Place(Box(root.transform, "PapanNama", Theme.RoleColor(Role.Penulis)), 0, -125, 290, 38);
-            view.nama = Label(view.papanNama.transform, "Nama", "Nama - Role", 22, Color.white, true);
+            view.papanNama = Place(Box(root.transform, "PapanNama", Theme.RoleColor(Role.Story)), 0, -125, 330, 38);
+            view.nama = Label(view.papanNama.transform, "Nama", "Nama - Speciality", 20, Color.white, true);
             Stretch(view.nama.rectTransform);
 
             view.isiBar = Bar(root.transform, "Bar", 0, -160, 250, 16, Theme.Good);
@@ -374,8 +376,9 @@ namespace MangaStudio.EditorTools
             view.kartu = new KartuKaryawanView[pool.Count];
             for (int i = 0; i < pool.Count; i++)
             {
+                // 10 kartu per baris (satu set lengkap 10 speciality), kartu diperkecil supaya muat
                 var go = Spawn(cardPrefab, root, "Kartu_" + pool[i].Name,
-                               (i % 8 - 3.5f) * 224f, i < 8 ? 185f : -150f);
+                               (i % 10 - 4.5f) * 180f, i < 10 ? 165f : -110f, 0.5f, 0.78f);
                 view.kartu[i] = go.GetComponent<KartuKaryawanView>();
                 Preview(view.kartu[i], pool[i]);
             }
@@ -394,6 +397,7 @@ namespace MangaStudio.EditorTools
             Record(card.foto);
             Record(card.nama);
             Record(card.role);
+            Record(card.divisi);
             Record(card.latarRole);
         }
 
@@ -431,7 +435,7 @@ namespace MangaStudio.EditorTools
 
             // Bar atas
             Place(Box(root, "BarAtas", new Color(Theme.Dark.r, Theme.Dark.g, Theme.Dark.b, 0.95f), false), 0, 492, 2600, 96);
-            view.info = Place(Label(root, "Info", "Selesai 0 / 32     Peringkat C\nBerikutnya: B di 12 tugas", 22, Theme.TextLight, true,
+            view.info = Place(Label(root, "Info", "Selesai 0 / 40     Peringkat C\nBerikutnya: B di 12 tugas", 22, Theme.TextLight, true,
                                     TextAnchor.UpperLeft), 24, -12, 420, 80, 0f, 1f);
 
             view.kotakHari = new Image[GameData.Days];
@@ -461,7 +465,6 @@ namespace MangaStudio.EditorTools
             view.teksCepat = view.tombolCepat.GetComponentInChildren<Text>();
             view.tombolDaftar = Place(Btn(root, "TombolDaftar", "TUGAS", 28, Theme.Accent), 640, 492, 200, 64);
             view.tombolMenu = Place(Btn(root, "TombolMenu", "MENU", 24, Theme.CardAlt), -24, -20, 130, 56, 1f, 1f);
-            view.teksMenu = view.tombolMenu.GetComponentInChildren<Text>();
             view.pesan = Place(Label(root, "Pesan", "", 30, Theme.TextLight, true), 0, 405, 1300, 44);
 
             // Kartu tugas melengkung di tangan
@@ -519,6 +522,20 @@ namespace MangaStudio.EditorTools
             view.daftarTugas.supportRichText = true;
             view.tombolTutupDaftar = Place(Btn(box.transform, "TombolTutup", "TUTUP", 30, Theme.Accent), 0, -355, 260, 80);
             dim.gameObject.SetActive(false);
+
+            // Menu jeda: Lanjut, Pengaturan, kembali ke menu utama
+            var dimJeda = ScreenRoot(root, "Jendela_Jeda", new Color(0f, 0f, 0f, 0.78f), true);
+            var menu = dimJeda.gameObject.AddComponent<PauseMenu>();
+            var boxJeda = Place(Box(dimJeda, "Kotak", Theme.Dark), 0, 0, 620, 580);
+            boxJeda.raycastTarget = true;
+            Place(Label(boxJeda.transform, "Judul", "JEDA", 54, Theme.TextLight, true), 0, 225, 560, 70);
+            menu.tombolLanjut = Place(Btn(boxJeda.transform, "TombolLanjut", "LANJUT", 32, Theme.Accent), 0, 105, 480, 80);
+            menu.tombolPengaturan = Place(Btn(boxJeda.transform, "TombolPengaturan", "PENGATURAN", 32, Theme.CardAlt), 0, 5, 480, 80);
+            menu.tombolKeMenu = Place(Btn(boxJeda.transform, "TombolKeMenu", "KE MENU UTAMA", 26, Theme.CardAlt), 0, -95, 480, 80);
+            menu.teksKeMenu = menu.tombolKeMenu.GetComponentInChildren<Text>();
+            menu.catatan = Place(Label(boxJeda.transform, "Catatan", "", 21, Theme.Warn, true), 0, -210, 560, 80);
+            dimJeda.gameObject.SetActive(false);
+            view.menuJeda = menu;
             return view;
         }
 

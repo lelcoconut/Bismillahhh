@@ -49,7 +49,7 @@ namespace MangaStudio.UI
         public Button tombolCepat;
         public Text teksCepat;
         public Button tombolMenu;
-        public Text teksMenu;
+        public PauseMenu menuJeda;
         public Button tombolMulai;
         public Text teksMulai;
 
@@ -62,7 +62,7 @@ namespace MangaStudio.UI
         bool paused;
         bool daftarOpen;
         int speed;
-        float messageTimer, menuTimer;
+        float messageTimer;
 
         public bool SedangSeret { get { return dragging != null; } }
         public RectTransform AkarPanah { get { return akarPanah; } }
@@ -79,7 +79,8 @@ namespace MangaStudio.UI
             latarDaftar.onClick.AddListener(() => BukaDaftar(false));
             tombolJeda.onClick.AddListener(TogglePause);
             tombolCepat.onClick.AddListener(CycleSpeed);
-            tombolMenu.onClick.AddListener(OnMenuClicked);
+            menuJeda.Init(manager);
+            tombolMenu.onClick.AddListener(() => BukaMenuJeda(true));
             tombolMulai.onClick.AddListener(BeginShift);
         }
 
@@ -94,11 +95,11 @@ namespace MangaStudio.UI
             paused = true;
             daftarOpen = false;
             speed = 1;
-            menuTimer = 0f;
             teksCepat.text = ">> x1";
 
             gameObject.SetActive(true);
             panelDaftar.SetActive(false);
+            menuJeda.Tutup();
             akarPanah.gameObject.SetActive(false);
             ShowDayStart();
         }
@@ -130,7 +131,7 @@ namespace MangaStudio.UI
 
         void BeginShift()
         {
-            if (waiting || daftarOpen || !session.StartShift()) return;
+            if (waiting || daftarOpen || menuJeda.Terbuka || !session.StartShift()) return;
             paused = false;
             bool anyIdle = session.Workers.Exists(w => w.IsIdle) && session.GetHand().Count > 0;
             Say(anyIdle ? "Shift dimulai. Masih ada karyawan menganggur!" : "Shift dimulai.", 2.5f);
@@ -141,6 +142,7 @@ namespace MangaStudio.UI
             waiting = true;
             foreach (var card in tangan) card.CancelDrag();
             BukaDaftar(false);
+            menuJeda.Tutup();
             paused = true;
             Say("", 0f);
             RefreshHand();
@@ -158,7 +160,7 @@ namespace MangaStudio.UI
         // ---------- Aksi pemain ----------
         void TogglePause()
         {
-            if (waiting || daftarOpen) return;
+            if (waiting || daftarOpen || menuJeda.Terbuka) return;
             if (session.Phase == DayPhase.Planning)
             {
                 BeginShift();
@@ -174,17 +176,23 @@ namespace MangaStudio.UI
             teksCepat.text = ">> x" + speed;
         }
 
-        // Klik dua kali supaya progres tidak hilang karena salah klik
-        void OnMenuClicked()
+        void BukaMenuJeda(bool buka)
         {
-            if (menuTimer > 0f)
-            {
-                game.BackToMenu();
-                return;
-            }
-            menuTimer = 3f;
-            paused = true;
-            Say("Klik sekali lagi untuk keluar. Progres akan hilang.", 3f);
+            if (buka && waiting) return;
+            if (!buka) { menuJeda.Tutup(); return; }
+            foreach (var card in tangan) card.CancelDrag();
+            BukaDaftar(false);
+            menuJeda.Buka();
+        }
+
+        static bool EscDitekan()
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            return keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.Escape);
+#endif
         }
 
         void BukaDaftar(bool buka)
@@ -212,7 +220,7 @@ namespace MangaStudio.UI
                 Say("Karyawan ini masih sibuk.", 2f);
                 return;
             }
-            bool match = session.Workers[seat].Data.Role == task.Template.Role;
+            bool match = session.Workers[seat].Data.Matches(task.Template);
             Say(match ? "Cocok! Dikerjakan dengan cepat."
                       : "Kurang cocok: pengerjaannya lambat.", 2.5f);
             RefreshHand();
@@ -244,11 +252,17 @@ namespace MangaStudio.UI
             if (session == null || session.Phase == DayPhase.Finished) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 
-            menuTimer -= dt;
             messageTimer -= dt;
             if (messageTimer <= 0f) pesan.text = "";
 
-            if (!waiting && !paused && !daftarOpen)
+            // Tombol Esc: tutup jendela yang terbuka, kalau tidak ada buka menu jeda
+            if (EscDitekan() && !waiting)
+            {
+                if (daftarOpen) BukaDaftar(false);
+                else BukaMenuJeda(!menuJeda.Terbuka);
+            }
+
+            if (!waiting && !paused && !daftarOpen && !menuJeda.Terbuka)
                 session.Tick(dt * speed * GameData.HoursPerDay / Mathf.Max(1f, game.lamaHariDetik));
 
             RefreshAll();
@@ -303,7 +317,6 @@ namespace MangaStudio.UI
             bool planning = session.Phase == DayPhase.Planning;
             tombolMulai.interactable = planning && !waiting;
             teksMulai.text = planning ? "MULAI SHIFT" : "BEKERJA...";
-            teksMenu.text = menuTimer > 0f ? "YAKIN?" : "MENU";
 
             for (int d = 0; d < kotakHari.Length; d++)
             {
@@ -375,7 +388,7 @@ namespace MangaStudio.UI
             {
                 var w = session.Workers[hoverSeat];
                 if (!w.IsIdle) return Theme.Bad;
-                return w.Data.Role == dragging.Template.Role ? Theme.Good : Theme.Warn;
+                return w.Data.Matches(dragging.Template) ? Theme.Good : Theme.Warn;
             }
             return Theme.TextLight;
         }
@@ -396,7 +409,7 @@ namespace MangaStudio.UI
                 }
                 string color = done == total ? "#7ED67E" : working > 0 ? "#F2C94C" : "#F4EDED";
                 text += "<color=" + color + ">" + template.Title + "   " + done + " / " + total + "\n" +
-                        "<size=20>   " + template.Role + " - " + template.Hours + " jam" +
+                        "<size=20>   " + RoleInfo.Name(template.Speciality) + " - " + template.Hours + " jam" +
                         (working > 0 ? " - dikerjakan " + working : "") + "</size></color>\n";
             }
             daftarTugas.text = text;

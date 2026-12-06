@@ -49,7 +49,7 @@ namespace MangaStudio.UI
             if (!ada) return;
             wajah.sprite = foto;
             papanNama.color = Theme.RoleColor(w.Data.Role);
-            nama.text = w.Data.Name + " - " + w.Data.Role;
+            nama.text = w.Data.Name + " - " + RoleInfo.Name(w.Data.Speciality);
         }
 
         public void Refresh(TaskCard dragging, bool hovered)
@@ -59,7 +59,7 @@ namespace MangaStudio.UI
 
             if (task != null)
             {
-                bool cocok = task.Template.Role == worker.Data.Role;
+                bool cocok = worker.Data.Matches(task.Template);
                 teksTugas.text = task.Template.Title;
                 teksPersen.text = (int)(task.Progress01 * 100f) + "%";
                 latarGelembung.color = Theme.RoleColor(task.Template.Role);
@@ -75,10 +75,10 @@ namespace MangaStudio.UI
             }
             tombolBatal.gameObject.SetActive(task != null);
 
-            // Saat kartu diseret: hijau = role cocok, kuning = kurang cocok. Terang kalau sedang dibidik.
+            // Saat kartu diseret: hijau = speciality cocok, kuning = kurang cocok. Terang kalau sedang dibidik.
             if (dragging != null && task == null)
             {
-                var warna = dragging.Template.Role == worker.Data.Role ? Theme.Good : Theme.Warn;
+                var warna = worker.Data.Matches(dragging.Template) ? Theme.Good : Theme.Warn;
                 warna.a = hovered ? 1f : 0.4f;
                 garis.color = warna;
             }

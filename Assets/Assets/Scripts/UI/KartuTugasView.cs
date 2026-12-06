@@ -65,11 +65,11 @@ namespace MangaStudio.UI
             pitaRole.color = warna;
             warna.a = 0.55f;
             seni.color = warna;
-            hurufSeni.text = t.Role.ToString().Substring(0, 1);
-            role.text = t.Role.ToString().ToUpper();
+            hurufSeni.text = RoleInfo.Code(t.Speciality);
+            role.text = RoleInfo.Name(t.Speciality); // pita: nama Speciality, warnanya mengikuti Role
             judul.text = t.Title;
             jam.text = t.Hours.ToString();
-            info.text = t.Role + ": " + t.Hours + " jam\nRole lain: lambat";
+            info.text = RoleInfo.Name(t.Role) + "\n" + t.Hours + " jam kerja\nSpeciality lain: lambat";
             tersimpan.text = task.Progress > 0f ? "Sudah " + (int)(task.Progress01 * 100f) + "%" : "";
         }
 

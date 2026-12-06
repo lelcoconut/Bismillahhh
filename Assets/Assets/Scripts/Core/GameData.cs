@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace MangaStudio.Core
@@ -36,32 +37,40 @@ namespace MangaStudio.Core
 
         public static List<Employee> CreateEmployeePool()
         {
-            // Urutan: 4 per role (layar pilih kartu menampilkan 8 kartu per baris)
+            // 20 karyawan, 2 untuk tiap speciality. Urutan speciality berulang tiap 10 kartu,
+            // jadi layar pilih kartu: baris 1 = satu set lengkap 10 speciality, baris 2 = set kedua.
             string[] names =
             {
-                "Sari", "Bima", "Nadia", "Yoga",
-                "Rani", "Dimas", "Putri", "Arif",
-                "Kenji", "Wulan", "Fajar", "Mega",
-                "Hana", "Reza", "Lestari", "Gilang"
+                "Sari", "Bima", "Nadia", "Yoga", "Rani",
+                "Dimas", "Putri", "Arif", "Kenji", "Wulan",
+                "Fajar", "Mega", "Hana", "Reza", "Lestari",
+                "Gilang", "Tari", "Rizky", "Citra", "Bagas"
             };
+            int specialityCount = Enum.GetValues(typeof(Speciality)).Length;
             var pool = new List<Employee>();
             for (int i = 0; i < names.Length; i++)
-                pool.Add(new Employee(i, names[i], (Role)(i / 4)));
+                pool.Add(new Employee(i, names[i], (Speciality)(i % specialityCount)));
             return pool;
         }
 
+        // Satu jenis tugas untuk tiap speciality (10 jenis).
         public static List<TaskTemplate> CreateTaskTemplates()
         {
             return new List<TaskTemplate>
             {
-                new TaskTemplate("Tulis Naskah",    Role.Penulis, 7f),
-                new TaskTemplate("Poles Dialog",    Role.Penulis, 4f),
-                new TaskTemplate("Buat Storyboard", Role.Sketser, 7f),
-                new TaskTemplate("Sketsa Karakter", Role.Sketser, 5f),
-                new TaskTemplate("Tinta Halaman",   Role.Inker,   7f),
-                new TaskTemplate("Rapikan Garis",   Role.Inker,   4f),
-                new TaskTemplate("Pasang Tone",     Role.Toner,   5f),
-                new TaskTemplate("Gambar Latar",    Role.Toner,   6f),
+                // Story Division
+                new TaskTemplate("Tulis Naskah",    Speciality.StoryWriter,         7f),
+                new TaskTemplate("Buat Storyboard", Speciality.Storyboard,          7f),
+                // Visual Division
+                new TaskTemplate("Desain Karakter", Speciality.CharacterDesign,     5f),
+                new TaskTemplate("Tinta Halaman",   Speciality.PencillerInker,      7f),
+                new TaskTemplate("Gambar Latar",    Speciality.BackgroundArtist,    6f),
+                new TaskTemplate("Pasang Tone",     Speciality.ScreentoneColorist,  5f),
+                // Editorial Division
+                new TaskTemplate("Atur Jadwal",     Speciality.Producer,            4f),
+                new TaskTemplate("Arahkan Tempo",   Speciality.Editor,              5f),
+                new TaskTemplate("Pasang Balon",    Speciality.Letterer,            4f),
+                new TaskTemplate("Periksa Naskah",  Speciality.Proofreader,         4f),
             };
         }
     }

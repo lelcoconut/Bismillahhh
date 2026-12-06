@@ -22,18 +22,18 @@ namespace MangaStudio.Core
             return true;
         }
 
-        // Lengkapi deck secara bergiliran per role supaya seimbang.
+        // Lengkapi deck secara bergiliran per speciality supaya seimbang.
         public void AutoFill()
         {
-            int roleCount = Enum.GetValues(typeof(Role)).Length;
+            var specialities = (Speciality[])Enum.GetValues(typeof(Speciality));
             while (Deck.Count < GameData.DeckSize)
             {
                 Employee pick = null;
                 int fewest = int.MaxValue;
-                for (int r = 0; r < roleCount; r++)
+                foreach (var s in specialities)
                 {
-                    int have = Deck.FindAll(d => d.Role == (Role)r).Count;
-                    var candidate = Pool.Find(p => p.Role == (Role)r && !Deck.Contains(p));
+                    int have = Deck.FindAll(d => d.Speciality == s).Count;
+                    var candidate = Pool.Find(p => p.Speciality == s && !Deck.Contains(p));
                     if (candidate != null && have < fewest)
                     {
                         pick = candidate;

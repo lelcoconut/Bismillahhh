@@ -4,12 +4,13 @@ using UnityEngine;
 
 namespace MangaStudio.UI
 {
-    // Isi game yang bisa diedit di Inspector
+    // Isi game yang bisa diedit di Inspector.
+    // Role (divisi) tidak diisi manual: otomatis ikut dari Speciality.
     [Serializable]
     public class DataKaryawan
     {
         public string nama;
-        public Role role;
+        public Speciality speciality;
         public Sprite foto;
     }
 
@@ -17,7 +18,7 @@ namespace MangaStudio.UI
     public class DataTugas
     {
         public string judul;
-        public Role role;
+        public Speciality speciality;
         public float jamKerja = 5f;
     }
 }

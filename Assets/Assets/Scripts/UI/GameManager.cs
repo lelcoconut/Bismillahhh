@@ -41,9 +41,9 @@ namespace MangaStudio.UI
 
             var pool = new List<Employee>();
             for (int i = 0; i < karyawan.Count; i++)
-                pool.Add(new Employee(i, karyawan[i].nama, karyawan[i].role));
+                pool.Add(new Employee(i, karyawan[i].nama, karyawan[i].speciality));
             foreach (var t in tugas)
-                templates.Add(new TaskTemplate(t.judul, t.role, Mathf.Max(0.5f, t.jamKerja)));
+                templates.Add(new TaskTemplate(t.judul, t.speciality, Mathf.Max(0.5f, t.jamKerja)));
             Selection = new DeckSelection(pool);
 
             layarPilih.Init(this);
