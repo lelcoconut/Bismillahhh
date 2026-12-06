@@ -1186,7 +1186,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -1895,7 +1895,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1936164607}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &265060921 stripped
 RectTransform:
@@ -1907,7 +1910,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 265060920}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1936164603}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
@@ -2524,7 +2527,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 110
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -3010,6 +3013,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 367570671}
   m_CullTransparentMesh: 1
+--- !u!1 &374196970 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 798630269}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &374809034
 GameObject:
   m_ObjectHideFlags: 0
@@ -3073,7 +3081,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 52
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -3303,7 +3311,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 58
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -5063,7 +5071,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 56
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -6284,6 +6292,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 692424231}
   m_CullTransparentMesh: 1
+--- !u!1 &696842142 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 1210126397}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &709975860
 GameObject:
   m_ObjectHideFlags: 0
@@ -6963,7 +6976,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 798630275}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &798630270 stripped
 RectTransform:
@@ -6975,12 +6991,26 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 798630269}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 374196970}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!114 &798630275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374196970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.806
 --- !u!1 &825213959
 GameObject:
   m_ObjectHideFlags: 0
@@ -7480,7 +7510,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 56
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -8087,7 +8117,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 220
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -8319,7 +8349,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -8651,6 +8681,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1067961476}
   m_CullTransparentMesh: 1
+--- !u!1 &1070921385 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 1315506904}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1102653330
 GameObject:
   m_ObjectHideFlags: 0
@@ -9339,7 +9374,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 110
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -9510,7 +9545,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1210126403}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &1210126398 stripped
 RectTransform:
@@ -9522,12 +9560,26 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 1210126397}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 696842142}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!114 &1210126403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696842142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.806
 --- !u!1 &1212241329
 GameObject:
   m_ObjectHideFlags: 0
@@ -9670,7 +9722,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 80
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -10160,7 +10212,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1315506910}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &1315506905 stripped
 RectTransform:
@@ -10172,12 +10227,26 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 1315506904}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1070921385}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MangaStudio.UI.KartuTugasView
+--- !u!114 &1315506910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1070921385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.806
 --- !u!1 &1333082232
 GameObject:
   m_ObjectHideFlags: 0
@@ -11872,7 +11941,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -12565,7 +12634,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1852722613}
   m_SourcePrefab: {fileID: 100100000, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
 --- !u!224 &1587749153 stripped
 RectTransform:
@@ -12577,7 +12649,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8312686658682844920, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
   m_PrefabInstance: {fileID: 1587749152}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1852722609}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8fd432b39ed0c4084cdc02db0d59dc, type: 3}
@@ -14110,6 +14182,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1851233498}
   m_CullTransparentMesh: 1
+--- !u!1 &1852722609 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 1587749152}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1852722613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852722609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.806
 --- !u!1 &1856036249
 GameObject:
   m_ObjectHideFlags: 0
@@ -14900,7 +14991,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -15037,6 +15128,25 @@ RectTransform:
   m_AnchoredPosition: {x: -210, y: -365}
   m_SizeDelta: {x: 320, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1936164603 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5902409943366378945, guid: b56dfd75be5781a489d7ed80b3f375b4, type: 3}
+  m_PrefabInstance: {fileID: 265060920}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1936164607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936164603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401e30e26edeead4ba4ab20645147444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverSfx
+  hoverClip: {fileID: 8300000, guid: 4ebaf24c38579114681505d523a9fb4b, type: 3}
+  volume: 0.806
 --- !u!1001 &1938277587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15962,7 +16072,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 110
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -16396,7 +16506,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 110
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -16554,7 +16664,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 58
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
