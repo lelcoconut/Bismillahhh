@@ -13,6 +13,12 @@ public class MainMenu : MonoBehaviour
 
     public float durasi = 0.3f;
 
+    // Arah gerak panel Settings dan Credit.
+    // Vector2.up = dari/ke atas, Vector2.down = dari/ke bawah, Vector2.right = kanan, Vector2.left = kiri.
+    // NonSerialized: nilainya hanya diatur dari sini, tidak tertimpa nilai lama yang tersimpan di scene.
+    [System.NonSerialized] public Vector2 arahMasuk = Vector2.up;     // panel muncul dari atas
+    [System.NonSerialized] public Vector2 arahKeluar = Vector2.down;  // panel hilang ke bawah
+
     Vector2 posisiSettings;
     Vector2 posisiCredit;
     Vector2 posisiExit;
@@ -40,34 +46,34 @@ public class MainMenu : MonoBehaviour
         Transisi.Pindah(namaSceneGame);
     }
 
-    // ----- Settings (masuk dari kanan) -----
+    // ----- Settings (masuk dari atas, keluar ke bawah) -----
     public void BukaSettings()
     {
         if (sedangGeser || popupTerbuka) return;
         popupTerbuka = true;
         penghalang.SetActive(true);
-        StartCoroutine(Geser(settingsPanel, posisiSettings, true, Vector2.right));
+        StartCoroutine(Geser(settingsPanel, posisiSettings, true, arahMasuk));
     }
 
     public void TutupSettings()
     {
         if (sedangGeser) return;
-        StartCoroutine(Geser(settingsPanel, posisiSettings, false, Vector2.right));
+        StartCoroutine(Geser(settingsPanel, posisiSettings, false, arahKeluar));
     }
 
-    // ----- Credit (masuk dari kanan) -----
+    // ----- Credit (masuk dari atas, keluar ke bawah) -----
     public void BukaCredit()
     {
         if (sedangGeser || popupTerbuka) return;
         popupTerbuka = true;
         penghalang.SetActive(true);
-        StartCoroutine(Geser(creditPanel, posisiCredit, true, Vector2.right));
+        StartCoroutine(Geser(creditPanel, posisiCredit, true, arahMasuk));
     }
 
     public void TutupCredit()
     {
         if (sedangGeser) return;
-        StartCoroutine(Geser(creditPanel, posisiCredit, false, Vector2.right));
+        StartCoroutine(Geser(creditPanel, posisiCredit, false, arahKeluar));
     }
 
     // ----- Exit (masuk dari bawah) -----
