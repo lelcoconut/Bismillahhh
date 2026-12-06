@@ -1,30 +1,44 @@
+using System.Collections.Generic;
 using MangaStudio.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace MangaStudio.UI
 {
-    // Layar kerja: 5 hari di atas, daftar tugas di kiri, meja di tengah, kartu di bawah
+    // Layar kerja bergaya Slay the Spire:
+    // karyawan berjajar di panggung, kartu tugas melengkung di bawah, seret kartu ke karyawan.
     public class GameplayScreen : MonoBehaviour
     {
-        [Header("Meja (4 pertama diisi karyawan)")]
+        [Header("Karyawan hari ini (4 slot)")]
         public DeskView[] meja;
 
-        [Header("Kartu tugas")]
+        [Header("Kartu tugas di tangan (5 slot)")]
         public KartuTugasView[] tangan;
-        public KartuTugasView bayangan;
+
+        [Header("Panah bidik")]
+        public RectTransform akarPanah;
+        public RectTransform asalPanah;
+        public Image[] titikPanah;
+        public Image kepalaPanah;
+
+        [Header("Tumpukan dan penghitung")]
+        public RectTransform tumpukanTarik;
+        public Button tombolTumpukan;
+        public Text jumlahTarik;
+        public Text jumlahSelesai;
+        public Text jumlahNganggur;
 
         [Header("Kotak 5 hari")]
         public Image[] kotakHari;
         public Text[] teksHari;
         public Image[] isiBarHari;
 
-        [Header("Panel")]
-        public EmployeePanel panel;
-        public RectTransform laci;
+        [Header("Jendela daftar tugas")]
+        public GameObject panelDaftar;
         public Text daftarTugas;
-        public Button tombolLaci;
-        public Text teksTombolLaci;
+        public Button latarDaftar;
+        public Button tombolTutupDaftar;
+        public Button tombolDaftar;
 
         [Header("Teks dan tombol")]
         public Text info;
@@ -37,24 +51,32 @@ namespace MangaStudio.UI
         public Button tombolMenu;
         public Text teksMenu;
         public Button tombolMulai;
+        public Text teksMulai;
 
         GameManager game;
         GameSession session;
         TaskCard dragging;
+        Vector2 pointer;
+        int hoverSeat = -1;
         bool waiting;   // true selama layar hari baru / hasil hari terbuka
         bool paused;
-        bool drawerOpen;
+        bool daftarOpen;
         int speed;
-        float messageTimer, menuTimer, drawerOpenX;
+        float messageTimer, menuTimer;
+
+        public bool SedangSeret { get { return dragging != null; } }
+        public RectTransform AkarPanah { get { return akarPanah; } }
+        public Vector2 AsalPanah { get { return asalPanah.anchoredPosition; } }
 
         public void Init(GameManager manager)
         {
             game = manager;
             for (int i = 0; i < meja.Length; i++) meja[i].Init(this, i);
-            foreach (var card in tangan) card.Init(this, bayangan);
-            panel.Init(this);
-            drawerOpenX = laci.anchoredPosition.x;
-            tombolLaci.onClick.AddListener(() => drawerOpen = !drawerOpen);
+            foreach (var card in tangan) card.Init(this);
+            tombolDaftar.onClick.AddListener(() => BukaDaftar(true));
+            tombolTumpukan.onClick.AddListener(() => BukaDaftar(true));
+            tombolTutupDaftar.onClick.AddListener(() => BukaDaftar(false));
+            latarDaftar.onClick.AddListener(() => BukaDaftar(false));
             tombolJeda.onClick.AddListener(TogglePause);
             tombolCepat.onClick.AddListener(CycleSpeed);
             tombolMenu.onClick.AddListener(OnMenuClicked);
@@ -68,15 +90,16 @@ namespace MangaStudio.UI
             session.TaskCompleted += OnTaskCompleted;
 
             dragging = null;
+            hoverSeat = -1;
             paused = true;
-            drawerOpen = true;
+            daftarOpen = false;
             speed = 1;
             menuTimer = 0f;
             teksCepat.text = ">> x1";
 
             gameObject.SetActive(true);
-            bayangan.gameObject.SetActive(false);
-            panel.Close();
+            panelDaftar.SetActive(false);
+            akarPanah.gameObject.SetActive(false);
             ShowDayStart();
         }
 
@@ -107,7 +130,7 @@ namespace MangaStudio.UI
 
         void BeginShift()
         {
-            if (waiting || !session.StartShift()) return;
+            if (waiting || daftarOpen || !session.StartShift()) return;
             paused = false;
             bool anyIdle = session.Workers.Exists(w => w.IsIdle) && session.GetHand().Count > 0;
             Say(anyIdle ? "Shift dimulai. Masih ada karyawan menganggur!" : "Shift dimulai.", 2.5f);
@@ -117,7 +140,7 @@ namespace MangaStudio.UI
         {
             waiting = true;
             foreach (var card in tangan) card.CancelDrag();
-            panel.Close();
+            BukaDaftar(false);
             paused = true;
             Say("", 0f);
             RefreshHand();
@@ -135,6 +158,7 @@ namespace MangaStudio.UI
         // ---------- Aksi pemain ----------
         void TogglePause()
         {
+            if (waiting || daftarOpen) return;
             if (session.Phase == DayPhase.Planning)
             {
                 BeginShift();
@@ -163,7 +187,22 @@ namespace MangaStudio.UI
             Say("Klik sekali lagi untuk keluar. Progres akan hilang.", 3f);
         }
 
+        void BukaDaftar(bool buka)
+        {
+            if (buka && waiting) return;
+            daftarOpen = buka;
+            panelDaftar.SetActive(buka);
+            if (buka) RefreshDaftar();
+        }
+
+        // Dipanggil kartu tugas
         public void SetDragging(TaskCard task) { dragging = task; }
+        public void UpdatePanah(Vector2 local) { pointer = local; }
+        public void SetHover(int seat, bool on)
+        {
+            if (on) hoverSeat = seat;
+            else if (hoverSeat == seat) hoverSeat = -1;
+        }
 
         public void TryAssign(int seat, TaskCard task)
         {
@@ -182,16 +221,10 @@ namespace MangaStudio.UI
 
         public void CancelTask(int seat)
         {
-            if (!session.Cancel(seat)) return;
+            if (waiting || !session.Cancel(seat)) return;
             Say("Tugas dibatalkan. Progres sejak dibagikan hangus.", 2f);
             RefreshHand();
             RefreshAll();
-        }
-
-        public void SelectWorker(int seat)
-        {
-            if (seat < 0 || panel.SelectedIndex == seat) panel.Close();
-            else panel.Open(session.Workers[seat], seat, game.Foto(session.Workers[seat].Data));
         }
 
         void OnTaskCompleted(Worker worker, TaskCard task)
@@ -215,7 +248,7 @@ namespace MangaStudio.UI
             messageTimer -= dt;
             if (messageTimer <= 0f) pesan.text = "";
 
-            if (!waiting && !paused)
+            if (!waiting && !paused && !daftarOpen)
                 session.Tick(dt * speed * GameData.HoursPerDay / Mathf.Max(1f, game.lamaHariDetik));
 
             RefreshAll();
@@ -223,22 +256,53 @@ namespace MangaStudio.UI
             if (!waiting && session.Phase == DayPhase.Report) ShowDayReport();
         }
 
+        // Tiap kartu tugas tetap dipegang tampilan yang sama selama masih di tangan,
+        // jadi hanya kartu baru yang meluncur keluar dari tumpukan.
         void RefreshHand()
         {
             var cards = session.GetHand();
-            for (int i = 0; i < tangan.Length; i++)
-                tangan[i].Bind(i < cards.Count ? cards[i] : null);
+            var free = new List<KartuTugasView>();
+            var assigned = new KartuTugasView[cards.Count];
+            foreach (var view in tangan)
+            {
+                int idx = view.Task == null ? -1 : cards.IndexOf(view.Task);
+                if (idx >= 0) assigned[idx] = view;
+                else free.Add(view);
+            }
+
+            var pile = tumpukanTarik.anchoredPosition;
+            for (int i = 0; i < cards.Count; i++)
+            {
+                if (assigned[i] == null)
+                {
+                    assigned[i] = free[0];
+                    free.RemoveAt(0);
+                }
+                assigned[i].Bind(cards[i], pile);
+                assigned[i].Atur(i, cards.Count);
+            }
+            foreach (var view in free) view.Bind(null, pile);
+            SusunUrutan();
+        }
+
+        // Kartu sebelah kanan menimpa sebelah kiri; kartu yang disorot paling depan
+        public void SusunUrutan()
+        {
+            var order = new List<KartuTugasView>(tangan);
+            order.Sort((a, b) => a.UrutanGambar.CompareTo(b.UrutanGambar));
+            foreach (var view in order) view.transform.SetAsLastSibling();
         }
 
         void RefreshAll()
         {
-            for (int i = 0; i < meja.Length; i++) meja[i].Refresh(dragging, panel.SelectedIndex == i);
-            panel.Refresh();
+            for (int i = 0; i < meja.Length; i++) meja[i].Refresh(dragging, dragging != null && hoverSeat == i);
 
             bool running = session.Phase == DayPhase.Working && !paused;
             ikonJeda.SetActive(running);
             ikonMain.SetActive(!running);
-            tombolMulai.gameObject.SetActive(session.Phase == DayPhase.Planning && !waiting);
+            bool planning = session.Phase == DayPhase.Planning;
+            tombolMulai.interactable = planning && !waiting;
+            teksMulai.text = planning ? "MULAI SHIFT" : "BEKERJA...";
             teksMenu.text = menuTimer > 0f ? "YAKIN?" : "MENU";
 
             for (int d = 0; d < kotakHari.Length; d++)
@@ -256,21 +320,69 @@ namespace MangaStudio.UI
             string nextGrade = grade + 1 < GameData.Grades.Length
                 ? GameData.Grades[grade + 1] + " di " + GameData.MinimumFor(grade + 1) + " tugas"
                 : "tertinggi!";
-            info.text = "Selesai: " + session.DoneCount + " / " + session.Tasks.Count +
-                        "\nPeringkat: " + session.Grade +
+            info.text = "Selesai " + session.DoneCount + " / " + session.Tasks.Count +
+                        "     Peringkat " + session.Grade +
                         "\nBerikutnya: " + nextGrade;
 
-            RefreshDrawer();
+            int idle = 0, waitingTasks = 0;
+            foreach (var w in session.Workers) if (w.IsIdle) idle++;
+            foreach (var t in session.Tasks) if (t.State == TaskState.Waiting) waitingTasks++;
+            jumlahNganggur.text = idle.ToString();
+            jumlahTarik.text = (waitingTasks - System.Math.Min(GameData.HandSize, waitingTasks)).ToString();
+            jumlahSelesai.text = session.DoneCount.ToString();
+
+            RefreshPanah();
+            if (daftarOpen) RefreshDaftar();
         }
 
-        void RefreshDrawer()
+        // ---------- Panah bidik ----------
+        void RefreshPanah()
         {
-            var pos = laci.anchoredPosition;
-            float target = drawerOpen ? drawerOpenX : drawerOpenX - laci.sizeDelta.x;
-            pos.x = Mathf.Lerp(pos.x, target, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
-            laci.anchoredPosition = pos;
-            teksTombolLaci.text = drawerOpen ? "<" : ">";
+            bool tampil = dragging != null;
+            if (akarPanah.gameObject.activeSelf != tampil) akarPanah.gameObject.SetActive(tampil);
+            if (!tampil) return;
 
+            var asal = asalPanah.anchoredPosition;
+            float x0 = asal.x, y0 = asal.y, x2 = pointer.x, y2 = pointer.y;
+            float x1 = x0 - (x2 - x0) * 0.25f;
+            float y1 = y0 + (y2 - y0) * 0.55f + 160f;
+            Color warna = WarnaPanah();
+
+            int n = titikPanah.Length;
+            for (int i = 0; i < n; i++)
+            {
+                float t = (i + 1f) / (n + 1f);
+                float u = 1f - t;
+                var rt = titikPanah[i].rectTransform;
+                rt.anchoredPosition = new Vector2(u * u * x0 + 2f * u * t * x1 + t * t * x2,
+                                                  u * u * y0 + 2f * u * t * y1 + t * t * y2);
+                float s = 0.5f + 0.8f * t;
+                rt.localScale = new Vector3(s, s, 1f);
+                titikPanah[i].color = warna;
+            }
+
+            var head = kepalaPanah.rectTransform;
+            head.anchoredPosition = new Vector2(x2, y2);
+            float angle = Mathf.Atan2(y2 - y1, x2 - x1) * Mathf.Rad2Deg - 90f;
+            head.localEulerAngles = new Vector3(0f, 0f, angle);
+            kepalaPanah.color = warna;
+        }
+
+        // Putih = belum membidik, hijau = role cocok, kuning = kurang cocok, merah = karyawan sibuk
+        Color WarnaPanah()
+        {
+            if (dragging != null && hoverSeat >= 0 && hoverSeat < session.Workers.Count)
+            {
+                var w = session.Workers[hoverSeat];
+                if (!w.IsIdle) return Theme.Bad;
+                return w.Data.Role == dragging.Template.Role ? Theme.Good : Theme.Warn;
+            }
+            return Theme.TextLight;
+        }
+
+        // ---------- Jendela daftar tugas ----------
+        void RefreshDaftar()
+        {
             string text = "";
             foreach (var template in session.Templates)
             {
@@ -283,9 +395,9 @@ namespace MangaStudio.UI
                     if (t.State == TaskState.Working) working++;
                 }
                 string color = done == total ? "#7ED67E" : working > 0 ? "#F2C94C" : "#F4EDED";
-                text += "<color=" + color + ">" + template.Title + "  " + done + "/" + total + "\n" +
-                        "<size=18>   " + template.Role + (working > 0 ? " - dikerjakan " + working : "") +
-                        "</size></color>\n";
+                text += "<color=" + color + ">" + template.Title + "   " + done + " / " + total + "\n" +
+                        "<size=20>   " + template.Role + " - " + template.Hours + " jam" +
+                        (working > 0 ? " - dikerjakan " + working : "") + "</size></color>\n";
             }
             daftarTugas.text = text;
         }

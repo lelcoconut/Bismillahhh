@@ -14,6 +14,9 @@ namespace MangaStudio.EditorTools
 
         public static Sprite Kotak(string name) { return Save(name, () => Rounded(false), false, 12); }
         public static Sprite Garis() { return Save("garis_meja", () => Rounded(true), false, 12); }
+        public static Sprite Bulat() { return Save("bulat", Circle, false, 0); }
+        public static Sprite KepalaPanah() { return Save("panah_kepala", Triangle, false, 0); }
+        public static Sprite LatarStudio() { return Save("latar_studio", Stage, true, 0); }
         public static Sprite Meja() { return Save("meja", Desk, true, 0); }
         public static Sprite Kursi() { return Save("kursi", Chair, true, 0); }
 
@@ -70,6 +73,66 @@ namespace MangaStudio.EditorTools
             for (int i = x; i < x + w; i++)
                 for (int j = y; j < y + h; j++)
                     tex.SetPixel(i, j, c);
+        }
+
+        static Texture2D Circle()
+        {
+            const int size = 48;
+            var tex = NewTexture(size, size);
+            for (int x = 0; x < size; x++)
+                for (int y = 0; y < size; y++)
+                {
+                    float d = Mathf.Sqrt((x + 0.5f - 24f) * (x + 0.5f - 24f) + (y + 0.5f - 24f) * (y + 0.5f - 24f));
+                    float a = Mathf.Clamp01(23.5f - d + 0.5f);
+                    if (a > 0f) tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                }
+            return tex;
+        }
+
+        // Segitiga menunjuk ke atas, untuk ujung panah bidik
+        static Texture2D Triangle()
+        {
+            const int size = 48;
+            var tex = NewTexture(size, size);
+            for (int y = 0; y < size; y++)
+            {
+                float half = 22f * (1f - y / 47f);
+                for (int x = 0; x < size; x++)
+                    if (Mathf.Abs(x + 0.5f - 24f) <= half + 0.5f) tex.SetPixel(x, y, Color.white);
+            }
+            return tex;
+        }
+
+        // Ruang kerja: dinding di atas, lantai kayu di bawah
+        static Texture2D Stage()
+        {
+            const int w = 96, h = 54, horizon = 26;
+            var t = NewTexture(w, h);
+            var floorA = Theme.Hex(0x5A4339);
+            var floorB = Theme.Hex(0x4E382F);
+            var line = Theme.Hex(0x2B1F1F);
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    Color c;
+                    if (y < horizon)
+                    {
+                        bool seam = x % 24 == (y / 6 % 2 == 0 ? 0 : 12);
+                        c = (y / 6 % 2 == 0) ? floorA : floorB;
+                        if (seam || y % 6 == 0) c = Color.Lerp(c, line, 0.45f);
+                    }
+                    else if (y == horizon) c = line;
+                    else
+                    {
+                        float k = (y - horizon) / (float)(h - horizon);
+                        c = Color.Lerp(Theme.Hex(0x7A6868), Theme.Hex(0x4B3D3F), k);
+                        if (x % 16 == 0) c = Color.Lerp(c, line, 0.25f);
+                    }
+                    t.SetPixel(x, y, c);
+                }
+            }
+            return t;
         }
 
         static Texture2D Rounded(bool outlineOnly)

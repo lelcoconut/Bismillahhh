@@ -5,26 +5,34 @@ using UnityEngine.UI;
 
 namespace MangaStudio.UI
 {
-    // Prefab Meja: menerima kartu tugas dan bisa diklik untuk melihat karyawan
-    public class DeskView : MonoBehaviour, IDropHandler, IPointerClickHandler
+    // Prefab Meja: satu karyawan di mejanya. Seperti musuh di Slay the Spire:
+    // gelembung "niat" di atas kepala menunjukkan tugasnya, bar di bawah menunjukkan progres.
+    public class DeskView : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
     {
         public Image bidangKlik;
         public Image wajah;
         public Image papanNama;
         public Text nama;
+        public GameObject gelembung;
+        public Image latarGelembung;
+        public Text teksTugas;
+        public Text teksPersen;
+        public Button tombolBatal;
         public GameObject bar;
         public Image isiBar;
-        public Text status;
         public Image garis;
 
         GameplayScreen screen;
         int index;
         Worker worker;
+        float dasarY;
+        bool dasarSiap;
 
         public void Init(GameplayScreen owner, int seat)
         {
             screen = owner;
             index = seat;
+            tombolBatal.onClick.AddListener(() => screen.CancelTask(index));
         }
 
         // worker null = meja kosong
@@ -35,8 +43,8 @@ namespace MangaStudio.UI
             bidangKlik.raycastTarget = ada;
             wajah.gameObject.SetActive(ada);
             papanNama.gameObject.SetActive(ada);
-            status.gameObject.SetActive(ada);
-            bar.SetActive(false);
+            gelembung.SetActive(ada);
+            bar.SetActive(ada);
             garis.color = Color.clear;
             if (!ada) return;
             wajah.sprite = foto;
@@ -44,30 +52,53 @@ namespace MangaStudio.UI
             nama.text = w.Data.Name + " - " + w.Data.Role;
         }
 
-        public void Refresh(TaskCard dragging, bool selected)
+        public void Refresh(TaskCard dragging, bool hovered)
         {
             if (worker == null) return;
             var task = worker.Current;
 
-            bar.SetActive(task != null);
             if (task != null)
             {
+                bool cocok = task.Template.Role == worker.Data.Role;
+                teksTugas.text = task.Template.Title;
+                teksPersen.text = (int)(task.Progress01 * 100f) + "%";
+                latarGelembung.color = Theme.RoleColor(task.Template.Role);
                 isiBar.rectTransform.anchorMax = new Vector2(task.Progress01, 1f);
-                isiBar.color = task.Template.Role == worker.Data.Role ? Theme.Good : Theme.Warn;
-                status.text = task.Template.Title + " " + (int)(task.Progress01 * 100f) + "%";
-                status.color = Theme.TextLight;
+                isiBar.color = cocok ? Theme.Good : Theme.Warn;
             }
             else
             {
-                status.text = "Menganggur";
-                status.color = Theme.Warn;
+                teksTugas.text = "Menganggur";
+                teksPersen.text = "zZ";
+                latarGelembung.color = Theme.CardAlt;
+                isiBar.rectTransform.anchorMax = new Vector2(0f, 1f);
             }
+            tombolBatal.gameObject.SetActive(task != null);
 
-            // Saat kartu diseret: hijau = cocok, kuning = kurang cocok
+            // Saat kartu diseret: hijau = role cocok, kuning = kurang cocok. Terang kalau sedang dibidik.
             if (dragging != null && task == null)
-                garis.color = dragging.Template.Role == worker.Data.Role ? Theme.Good : Theme.Warn;
-            else
-                garis.color = selected ? Theme.Select : Color.clear;
+            {
+                var warna = dragging.Template.Role == worker.Data.Role ? Theme.Good : Theme.Warn;
+                warna.a = hovered ? 1f : 0.4f;
+                garis.color = warna;
+            }
+            else garis.color = Color.clear;
+        }
+
+        // Karyawan bergoyang pelan seperti karakter di Slay the Spire (lebih cepat saat bekerja)
+        void Update()
+        {
+            if (worker == null) return;
+            var rect = wajah.rectTransform;
+            var pos = rect.anchoredPosition;
+            if (!dasarSiap)
+            {
+                dasarY = pos.y;
+                dasarSiap = true;
+            }
+            bool kerja = worker.Current != null;
+            pos.y = dasarY + Mathf.Sin(Time.unscaledTime * (kerja ? 9f : 2.2f) + index * 1.7f) * (kerja ? 4f : 3f);
+            rect.anchoredPosition = pos;
         }
 
         public void OnDrop(PointerEventData eventData)
@@ -77,9 +108,7 @@ namespace MangaStudio.UI
             if (card != null && card.Dragged != null) screen.TryAssign(index, card.Dragged);
         }
 
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            if (worker != null) screen.SelectWorker(index);
-        }
+        public void OnPointerEnter(PointerEventData eventData) { if (screen != null) screen.SetHover(index, true); }
+        public void OnPointerExit(PointerEventData eventData) { if (screen != null) screen.SetHover(index, false); }
     }
 }

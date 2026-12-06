@@ -20,7 +20,7 @@ namespace MangaStudio.EditorTools
         const string ScenePath = "Assets/Scenes/Gameplay.unity";
         const string PrefabFolder = "Assets/Prefabs";
 
-        static Sprite kotak, spriteMeja, spriteKursi, spriteGaris, spriteKartuTugas, spriteLatar;
+        static Sprite kotak, spriteMeja, spriteKursi, spriteGaris, spriteKartuTugas, spriteLatar, spriteBulat, spriteKepala;
         static readonly List<Sprite> foto = new List<Sprite>();
         static List<Employee> pool;
 
@@ -79,6 +79,7 @@ namespace MangaStudio.EditorTools
             report.gameObject.SetActive(false);
             result.gameObject.SetActive(false);
 
+            RecordAll(canvas.gameObject);
             EditorSceneManager.SaveScene(scene, ScenePath);
             AddToBuild();
             AssetDatabase.SaveAssets();
@@ -91,7 +92,9 @@ namespace MangaStudio.EditorTools
         {
             kotak = PlaceholderArt.Kotak("kotak");
             spriteKartuTugas = PlaceholderArt.Kotak("kartu_tugas");
-            spriteLatar = PlaceholderArt.Latar();
+            spriteLatar = PlaceholderArt.LatarStudio();
+            spriteBulat = PlaceholderArt.Bulat();
+            spriteKepala = PlaceholderArt.KepalaPanah();
             spriteMeja = PlaceholderArt.Meja();
             spriteKursi = PlaceholderArt.Kursi();
             spriteGaris = PlaceholderArt.Garis();
@@ -127,7 +130,7 @@ namespace MangaStudio.EditorTools
 
         // Buat salinan prefab di scene lalu atur posisinya
         static GameObject Spawn(GameObject prefab, Transform parent, string name, float x, float y,
-                                float anchorY = 0.5f, float scale = 1f)
+                                float anchorY = 0.5f, float scale = 1f, float rotZ = 0f)
         {
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
             go.name = name;
@@ -135,13 +138,27 @@ namespace MangaStudio.EditorTools
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, anchorY);
             rt.anchoredPosition = new Vector2(x, y);
             rt.localScale = new Vector3(scale, scale, 1f);
+            rt.localEulerAngles = new Vector3(0f, 0f, rotZ);
             Record(go);
             Record(rt);
             return go;
         }
 
         // Wajib untuk perubahan lewat script pada salinan prefab, supaya ikut tersimpan
-        static void Record(Object target) { PrefabUtility.RecordPrefabInstancePropertyModifications(target); }
+        static void Record(Object target)
+        {
+            if (PrefabUtility.IsPartOfPrefabInstance(target)) PrefabUtility.RecordPrefabInstancePropertyModifications(target);
+        }
+
+        // Catat semua perubahan lewat script pada salinan prefab supaya ikut tersimpan di scene
+        static void RecordAll(GameObject root)
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+            {
+                Record(t.gameObject);
+                foreach (var c in t.GetComponents<Component>()) Record(c);
+            }
+        }
 
         // ---------- Elemen dasar ----------
         static RectTransform Empty(Transform parent, string name)
@@ -282,41 +299,66 @@ namespace MangaStudio.EditorTools
 
         static GameObject BuildTaskCard()
         {
-            var card = Place(Box(null, "KartuTugas", Theme.Card), 0, 0, 250, 330);
-            card.sprite = spriteKartuTugas;
-            card.raycastTarget = true;
-            var view = card.gameObject.AddComponent<KartuTugasView>();
-            view.grup = card.gameObject.AddComponent<CanvasGroup>();
+            var frame = Place(Box(null, "KartuTugas", Theme.RoleColor(Role.Penulis)), 0, 0, 250, 330);
+            frame.raycastTarget = true;
+            var view = frame.gameObject.AddComponent<KartuTugasView>();
+            view.grup = frame.gameObject.AddComponent<CanvasGroup>();
+            view.bingkai = frame;
 
-            view.pitaRole = Place(Box(card.transform, "PitaRole", Theme.RoleColor(Role.Penulis)), 0, 132, 226, 46);
-            view.role = Label(view.pitaRole.transform, "Role", "PENULIS", 26, Color.white, true);
+            var body = Place(Box(frame.transform, "Isi", Theme.Card), 0, 0, 238, 318).transform;
+
+            var banner = Place(Box(body, "Spanduk", Theme.Dark), 0, 138, 206, 46);
+            view.judul = Label(banner.transform, "Judul", "Tulis Naskah", 22, Theme.TextLight, true);
+            Stretch(view.judul.rectTransform);
+
+            view.seni = Place(Box(body, "Seni", Theme.RoleColor(Role.Penulis)), 0, 56, 206, 114);
+            view.hurufSeni = Label(view.seni.transform, "Huruf", "P", 84, new Color(1f, 1f, 1f, 0.6f), true);
+            Stretch(view.hurufSeni.rectTransform);
+
+            view.pitaRole = Place(Box(body, "PitaRole", Theme.RoleColor(Role.Penulis)), 0, -20, 150, 28);
+            view.role = Label(view.pitaRole.transform, "Role", "PENULIS", 18, Color.white, true);
             Stretch(view.role.rectTransform);
-            view.judul = Place(Label(card.transform, "Judul", "Tulis Naskah", 30, Theme.TextLight, true), 0, 68, 220, 72);
-            view.tersimpan = Place(Label(card.transform, "Tersimpan", "", 22, Theme.Warn, true), 0, 16, 220, 28);
-            view.info = Place(Label(card.transform, "Info", "7 jam kerja", 24, Theme.Light), 0, -35, 220, 80);
-            Place(Label(card.transform, "Petunjuk", "Seret ke karyawan", 20, Theme.Light), 0, -125, 220, 30);
-            return card.gameObject;
+
+            var desc = Place(Box(body, "Deskripsi", Theme.Light), 0, -84, 206, 88);
+            view.info = Label(desc.transform, "Info", "Penulis: 7 jam\nRole lain: lambat", 22, Theme.Ink);
+            Stretch(view.info.rectTransform);
+            view.tersimpan = Place(Label(body, "Tersimpan", "", 20, Theme.Warn, true), 0, -142, 206, 26);
+
+            var orb = Place(Box(frame.transform, "OrbJam", Theme.Select, false), -108, 152, 60, 60);
+            orb.sprite = spriteBulat;
+            view.jam = Label(orb.transform, "Jam", "7", 32, Color.white, true);
+            Stretch(view.jam.rectTransform);
+            return frame.gameObject;
         }
 
         static GameObject BuildDesk()
         {
-            var root = Place(Box(null, "Meja", Color.clear, false), 0, 0, 270, 310);
+            var root = Place(Box(null, "Meja", Color.clear, false), 0, 0, 340, 500);
+            root.raycastTarget = true;
             var view = root.gameObject.AddComponent<DeskView>();
             view.bidangKlik = root;
 
-            Place(Picture(root.transform, "Kursi", spriteKursi), 0, 20, 96, 128);
-            view.wajah = Place(Picture(root.transform, "Wajah", foto[0]), 0, 52, 96, 96);
-            Place(Picture(root.transform, "GambarMeja", spriteMeja), 0, -40, 192, 128);
-            view.papanNama = Place(Box(root.transform, "PapanNama", Theme.RoleColor(Role.Penulis)), 0, 132, 250, 34);
-            view.nama = Label(view.papanNama.transform, "Nama", "Nama - Role", 21, Color.white, true);
+            Place(Picture(root.transform, "Kursi", spriteKursi), 0, 35, 120, 160);
+            view.wajah = Place(Picture(root.transform, "Wajah", foto[0]), 0, 95, 190, 190);
+            Place(Picture(root.transform, "GambarMeja", spriteMeja), 0, -35, 270, 180);
+
+            view.papanNama = Place(Box(root.transform, "PapanNama", Theme.RoleColor(Role.Penulis)), 0, -125, 290, 38);
+            view.nama = Label(view.papanNama.transform, "Nama", "Nama - Role", 22, Color.white, true);
             Stretch(view.nama.rectTransform);
-            view.isiBar = Bar(root.transform, "Bar", 0, 104, 220, 12, Theme.Good);
+
+            view.isiBar = Bar(root.transform, "Bar", 0, -160, 250, 16, Theme.Good);
             view.bar = view.isiBar.transform.parent.gameObject;
-            view.bar.SetActive(false);
-            view.status = Place(Label(root.transform, "Status", "Menganggur", 20, Theme.Warn, true), 0, -125, 270, 30);
-            view.garis = Box(root.transform, "Garis", Color.clear);
+
+            view.garis = Place(Box(root.transform, "Garis", Color.clear), 0, 30, 330, 330);
             view.garis.sprite = spriteGaris;
-            Stretch(view.garis.rectTransform);
+
+            // Gelembung "niat" di atas kepala
+            var bubble = Place(Box(root.transform, "Gelembung", Theme.Dark), 0, 205, 280, 76);
+            view.gelembung = bubble.gameObject;
+            view.latarGelembung = Place(Box(bubble.transform, "Isi", Theme.CardAlt), -22, 0, 218, 64);
+            view.teksTugas = Place(Label(view.latarGelembung.transform, "Tugas", "Menganggur", 22, Color.white, true), 0, 12, 210, 30);
+            view.teksPersen = Place(Label(view.latarGelembung.transform, "Persen", "zZ", 19, Theme.TextLight), 0, -15, 210, 24);
+            view.tombolBatal = Place(Btn(bubble.transform, "TombolBatal", "X", 24, Theme.Accent), 112, 0, 44, 52);
             return root.gameObject;
         }
 
@@ -364,144 +406,120 @@ namespace MangaStudio.EditorTools
             background.sprite = spriteLatar;
             Stretch(background.rectTransform);
 
-            // Meja: urutan array menentukan kursi karyawan (4 pertama terisi)
-            var desks = Empty(root, "Meja");
-            Stretch(desks);
-            var boss = Place(Picture(desks, "MejaBos", spriteMeja), -480, 20, 192, 128);
-            boss.rectTransform.localEulerAngles = new Vector3(0, 0, 90);
-            Vector2[] positions =
-            {
-                new Vector2(90, 190), new Vector2(410, 190), new Vector2(-230, -140),
-                new Vector2(90, -140), new Vector2(-230, 190), new Vector2(410, -140)
-            };
-            view.meja = new DeskView[positions.Length];
+            // Karyawan berjajar di panggung
+            var staff = Empty(root, "Karyawan");
+            Stretch(staff);
+            float[] xs = { -585f, -195f, 195f, 585f };
+            view.meja = new DeskView[GameData.DrawCount];
+            var templates = GameData.CreateTaskTemplates();
             var sample = new[] { pool[0], pool[4], pool[8], pool[12] };
-            for (int i = 0; i < positions.Length; i++)
+            for (int i = 0; i < GameData.DrawCount; i++)
             {
-                var go = Spawn(deskPrefab, desks, "Meja_" + (i + 1), positions[i].x, positions[i].y);
+                var go = Spawn(deskPrefab, staff, "Meja_" + (i + 1), xs[i], 60f);
                 var desk = go.GetComponent<DeskView>();
                 view.meja[i] = desk;
-                Employee e = i < sample.Length ? sample[i] : null;
-                desk.SetWorker(e == null ? null : new Worker(e), e == null ? null : foto[e.Id]);
-                Record(desk.bidangKlik);
-                Record(desk.wajah);
-                Record(desk.wajah.gameObject);
-                Record(desk.papanNama);
-                Record(desk.papanNama.gameObject);
-                Record(desk.nama);
-                Record(desk.status.gameObject);
-                Record(desk.garis);
+                var worker = new Worker(sample[i]);
+                if (i < 2)
+                {
+                    var task = new TaskCard(100 + i, templates[i * 2]);
+                    task.Progress = task.Template.Hours * (0.3f + 0.35f * i);
+                    worker.Current = task;
+                }
+                desk.SetWorker(worker, foto[sample[i].Id]);
+                desk.Refresh(null, false);
             }
 
             // Bar atas
-            view.tombolJeda = Place(Btn(root, "TombolJeda", "", 30, Theme.Dark), -520, 450, 90, 76);
-            var pause = Empty(view.tombolJeda.transform, "IkonJeda");
-            Stretch(pause);
-            Place(Box(pause, "Garis1", Color.white, false), -13, 0, 14, 42);
-            Place(Box(pause, "Garis2", Color.white, false), 13, 0, 14, 42);
-            pause.gameObject.SetActive(false);
-            view.ikonJeda = pause.gameObject;
-            var play = Label(view.tombolJeda.transform, "IkonMain", ">", 52, Color.white, true);
-            Stretch(play.rectTransform);
-            view.ikonMain = play.gameObject;
+            Place(Box(root, "BarAtas", new Color(Theme.Dark.r, Theme.Dark.g, Theme.Dark.b, 0.95f), false), 0, 492, 2600, 96);
+            view.info = Place(Label(root, "Info", "Selesai 0 / 32     Peringkat C\nBerikutnya: B di 12 tugas", 22, Theme.TextLight, true,
+                                    TextAnchor.UpperLeft), 24, -12, 420, 80, 0f, 1f);
 
             view.kotakHari = new Image[GameData.Days];
             view.teksHari = new Text[GameData.Days];
             view.isiBarHari = new Image[GameData.Days];
             for (int d = 0; d < GameData.Days; d++)
             {
-                float x = (d - 2) * 175f;
-                view.kotakHari[d] = Place(Box(root, "Hari_" + (d + 1), Theme.Light), x, 462, 160, 66);
-                view.teksHari[d] = Label(view.kotakHari[d].transform, "Teks", "Hari " + (d + 1), 20, Theme.Ink, true);
+                float x = (d - 2) * 160f;
+                view.kotakHari[d] = Place(Box(root, "Hari_" + (d + 1), Theme.Light), x, 506, 150, 52);
+                view.teksHari[d] = Label(view.kotakHari[d].transform, "Teks", "Hari " + (d + 1), 18, Theme.Ink, true);
                 Stretch(view.teksHari[d].rectTransform);
-                view.isiBarHari[d] = Bar(root, "BarHari_" + (d + 1), x, 415, 170, 14, Theme.Warn);
+                view.isiBarHari[d] = Bar(root, "BarHari_" + (d + 1), x, 466, 150, 12, Theme.Warn);
             }
 
-            view.tombolCepat = Place(Btn(root, "TombolCepat", ">> x1", 32, Theme.Dark), 530, 450, 120, 76);
+            view.tombolJeda = Place(Btn(root, "TombolJeda", "", 30, Theme.CardAlt), -470, 492, 72, 64);
+            var pause = Empty(view.tombolJeda.transform, "IkonJeda");
+            Stretch(pause);
+            Place(Box(pause, "Garis1", Color.white, false), -11, 0, 12, 34);
+            Place(Box(pause, "Garis2", Color.white, false), 11, 0, 12, 34);
+            pause.gameObject.SetActive(false);
+            view.ikonJeda = pause.gameObject;
+            var play = Label(view.tombolJeda.transform, "IkonMain", ">", 44, Color.white, true);
+            Stretch(play.rectTransform);
+            view.ikonMain = play.gameObject;
+
+            view.tombolCepat = Place(Btn(root, "TombolCepat", ">> x1", 30, Theme.CardAlt), 470, 492, 120, 64);
             view.teksCepat = view.tombolCepat.GetComponentInChildren<Text>();
-            view.info = Place(Label(root, "Info", "Selesai: 0\nPeringkat: C", 26, Theme.TextLight, true,
-                                    TextAnchor.UpperLeft), 24, -20, 330, 110, 0f, 1f);
-            view.tombolMenu = Place(Btn(root, "TombolMenu", "MENU", 24, Theme.Dark), -24, -24, 130, 56, 1f, 1f);
+            view.tombolDaftar = Place(Btn(root, "TombolDaftar", "TUGAS", 28, Theme.Accent), 640, 492, 200, 64);
+            view.tombolMenu = Place(Btn(root, "TombolMenu", "MENU", 24, Theme.CardAlt), -24, -20, 130, 56, 1f, 1f);
             view.teksMenu = view.tombolMenu.GetComponentInChildren<Text>();
-            view.pesan = Place(Label(root, "Pesan", "", 30, Theme.TextLight, true), 0, 360, 1200, 44);
+            view.pesan = Place(Label(root, "Pesan", "", 30, Theme.TextLight, true), 0, 405, 1300, 44);
 
-            // Laci daftar tugas
-            var drawer = Place(Box(root, "Laci_DaftarTugas", Theme.Dark), 0, 0, 370, 640, 0f, 0.5f);
-            drawer.raycastTarget = true;
-            view.laci = drawer.rectTransform;
-            Place(Label(drawer.transform, "Judul", "DAFTAR TUGAS", 28, Theme.TextLight, true), 0, 275, 340, 40);
-            view.daftarTugas = Place(Label(drawer.transform, "Daftar", "Daftar tugas muncul saat Play", 23,
-                                           Theme.TextLight, false, TextAnchor.UpperLeft), 0, -35, 320, 540);
-            view.daftarTugas.supportRichText = true;
-            view.tombolLaci = Place(Btn(drawer.transform, "Tab", "<", 36, Theme.Dark), 50, 0, 62, 170, 1f, 0.5f);
-            view.teksTombolLaci = view.tombolLaci.GetComponentInChildren<Text>();
-
-            // Kartu tugas di tangan
+            // Kartu tugas melengkung di tangan
             var hand = Empty(root, "Tangan_KartuTugas");
             Stretch(hand);
             view.tangan = new KartuTugasView[GameData.HandSize];
-            var templates = GameData.CreateTaskTemplates();
             for (int i = 0; i < GameData.HandSize; i++)
             {
-                var go = Spawn(cardPrefab, hand, "KartuTugas_" + (i + 1), (i - 2) * 230f, -165f, 0f);
-                view.tangan[i] = go.GetComponent<KartuTugasView>();
-                var card = view.tangan[i];
+                float t = i - (GameData.HandSize - 1) * 0.5f;
+                var go = Spawn(cardPrefab, hand, "KartuTugas_" + (i + 1), t * 215f, -395f - t * t * 14f, 0.5f, 1f, -t * 3f);
+                var card = go.GetComponent<KartuTugasView>();
+                view.tangan[i] = card;
                 card.Gambar(new TaskCard(i, templates[i * 3 % templates.Count]));
-                Record(card.pitaRole);
-                Record(card.role);
-                Record(card.judul);
-                Record(card.info);
-                Record(card.tersimpan);
             }
 
-            view.tombolMulai = Place(Btn(root, "TombolMulaiShift", "MULAI SHIFT", 32, Theme.Accent), -30, 40, 290, 90, 1f, 0f);
-            view.panel = BuildEmployeePanel(root, cardPrefab);
+            // Pojok kiri bawah: orb karyawan menganggur + tumpukan tugas
+            var orb = Place(Box(root, "OrbNganggur", Theme.Accent, false), -815, -290, 120, 120);
+            orb.sprite = spriteBulat;
+            view.jumlahNganggur = Place(Label(orb.transform, "Jumlah", "4", 54, Color.white, true), 0, 8, 110, 70);
+            Place(Label(orb.transform, "Keterangan", "NGANGGUR", 15, Color.white, true), 0, -34, 110, 22);
 
-            // Bayangan kartu yang mengikuti mouse (paling atas)
-            var ghost = Spawn(cardPrefab, root, "BayanganSeret", 0, 0);
-            view.bayangan = ghost.GetComponent<KartuTugasView>();
-            view.bayangan.grup.alpha = 0.9f;
-            view.bayangan.grup.blocksRaycasts = false;
-            Record(view.bayangan.grup);
-            ghost.SetActive(false);
-            Record(ghost);
+            view.tombolTumpukan = Place(Btn(root, "TumpukanTugas", "TUGAS", 17, Theme.CardAlt), -860, -440, 150, 150);
+            view.tumpukanTarik = (RectTransform)view.tombolTumpukan.transform;
+            Place(view.tombolTumpukan.GetComponentInChildren<Text>(), 0, -52, 140, 24);
+            view.jumlahTarik = Place(Label(view.tombolTumpukan.transform, "Jumlah", "20", 58, Color.white, true), 0, 8, 140, 70);
+
+            // Pojok kanan bawah: tombol mulai shift + tumpukan selesai
+            view.tombolMulai = Place(Btn(root, "TombolMulaiShift", "MULAI SHIFT", 34, Theme.Accent), 790, -300, 330, 100);
+            view.teksMulai = view.tombolMulai.GetComponentInChildren<Text>();
+            var done = Place(Box(root, "TumpukanSelesai", Theme.Dark), 860, -440, 150, 150);
+            view.jumlahSelesai = Place(Label(done.transform, "Jumlah", "0", 58, Color.white, true), 0, 8, 140, 70);
+            Place(Label(done.transform, "Keterangan", "SELESAI", 17, Theme.TextLight, true), 0, -52, 140, 24);
+
+            // Panah bidik (muncul saat kartu diseret)
+            var arrow = Empty(root, "Panah");
+            Stretch(arrow);
+            view.akarPanah = arrow;
+            view.asalPanah = Place(Empty(arrow, "AsalPanah"), 0, -240, 10, 10);
+            view.titikPanah = new Image[18];
+            for (int i = 0; i < view.titikPanah.Length; i++)
+                view.titikPanah[i] = Place(Picture(arrow, "TitikPanah_" + (i + 1), spriteBulat), 0, 0, 26, 26);
+            view.kepalaPanah = Place(Picture(arrow, "KepalaPanah", spriteKepala), 0, 0, 56, 56);
+            arrow.gameObject.SetActive(false);
+
+            // Jendela daftar tugas
+            var dim = ScreenRoot(root, "Jendela_DaftarTugas", new Color(0f, 0f, 0f, 0.78f), true);
+            view.panelDaftar = dim.gameObject;
+            view.latarDaftar = dim.gameObject.AddComponent<Button>();
+            view.latarDaftar.targetGraphic = dim.GetComponent<Image>();
+            view.latarDaftar.transition = Selectable.Transition.None;
+            var box = Place(Box(dim, "Kotak", Theme.Dark), 0, 0, 760, 820);
+            box.raycastTarget = true;
+            Place(Label(box.transform, "Judul", "DAFTAR TUGAS", 44, Theme.TextLight, true), 0, 360, 700, 60);
+            view.daftarTugas = Place(Label(box.transform, "Daftar", "", 28, Theme.TextLight, false, TextAnchor.UpperLeft), 0, -10, 680, 650);
+            view.daftarTugas.supportRichText = true;
+            view.tombolTutupDaftar = Place(Btn(box.transform, "TombolTutup", "TUTUP", 30, Theme.Accent), 0, -355, 260, 80);
+            dim.gameObject.SetActive(false);
             return view;
-        }
-
-        static EmployeePanel BuildEmployeePanel(Transform root, GameObject cardPrefab)
-        {
-            var back = Place(Box(root, "Panel_Karyawan", Theme.Paper), -20, 10, 390, 740, 1f, 0.5f);
-            back.raycastTarget = true;
-            var panel = back.gameObject.AddComponent<EmployeePanel>();
-            var t = back.transform;
-
-            var photoBack = Place(Box(t, "LatarFoto", Theme.Light), 0, 255, 200, 180);
-            panel.foto = Place(Picture(photoBack.transform, "Foto", foto[0]), 0, 0, 160, 160);
-            var nameBack = Place(Box(t, "LatarNama", Theme.Light), 0, 135, 300, 40);
-            panel.nama = Label(nameBack.transform, "Nama", "Nama", 22, Theme.Ink, true);
-            Stretch(panel.nama.rectTransform);
-            panel.latarRole = Place(Box(t, "LatarRole", Theme.RoleColor(Role.Penulis)), 0, 85, 220, 40);
-            panel.role = Label(panel.latarRole.transform, "Role", "Role", 22, Color.white, true);
-            Stretch(panel.role.rectTransform);
-
-            var area = Place(Box(t, "AreaKartu", Theme.Light), 0, -140, 340, 390);
-            panel.teksKosong = Label(area.transform, "Kosong", "KARTU KOSONG\n\nSeret kartu tugas\nke sini", 28, Theme.Ink);
-            Stretch(panel.teksKosong.rectTransform);
-
-            var content = Empty(area.transform, "IsiTugas");
-            Stretch(content);
-            panel.isiTugas = content.gameObject;
-            var card = Spawn(cardPrefab, content, "KartuAktif", 0, 40, 0.5f, 0.82f);
-            panel.kartu = card.GetComponent<KartuTugasView>();
-            panel.kartu.grup.blocksRaycasts = false; // biar drop ke panel tetap jalan
-            Record(panel.kartu.grup);
-            panel.isiBar = Bar(content, "Bar", 0, -115, 300, 18, Theme.Good);
-            panel.tombolBatal = Place(Btn(content, "TombolBatal", "BATALKAN", 22, Theme.Accent), 0, -160, 220, 48);
-            content.gameObject.SetActive(false);
-
-            panel.tombolTutup = Place(Btn(t, "TombolTutup", "X", 24, Theme.Accent), 165, 345, 44, 44);
-            back.gameObject.SetActive(false);
-            return panel;
         }
 
         static DayStartOverlay BuildDayStart(Transform canvas, GameObject cardPrefab)
